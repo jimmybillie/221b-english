@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>221B 合租屋 · 雅思 7.5 互动英语剧场</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-stage">
+    <main class="phone-frame" id="phoneFrame">
+      <div class="toast" id="toast">已保存</div>
+
+      <!-- ================= MAIN APP SHELL (Home / Episodes / Vocab / Profile) ================= -->
+      <div class="main-shell active" id="mainShell">
+        <div class="main-scroll" id="mainScroll">
+          <!-- TAB 1: HOME DASHBOARD -->
+          <section class="main-tab-view active" id="tab-home">
+            <header class="home-top">
+              <div>
+                <div class="home-eyebrow">221B 合租屋 · 伦敦 90 天逆袭</div>
+                <h1 class="home-greeting">今晚追哪一集？</h1>
+              </div>
+              <div class="home-pills">
+                <span class="stat-chip streak" id="homeStreak">🔥 1天</span>
+                <span class="stat-chip xp" id="homeXp">⚡ 0</span>
+              </div>
+            </header>
+
+            <!-- Daily Study Progress Strip -->
+            <div class="daily-card">
+              <div class="daily-left">
+                <strong id="dailyGoalTitle">今日学习进度</strong>
+                <span id="dailyGoalSub">已掌握 0 个核心表达 · 已通关 0/10 集</span>
+              </div>
+              <div class="daily-ring" id="dailyRing">0%</div>
+            </div>
+
+            <!-- Hero Continue-Watching Card -->
+            <div class="hero-card" id="heroCard">
+              <img class="hero-img" id="heroImg" src="assets/ep01_scene1.webp" alt="当前剧集" />
+              <div class="hero-overlay">
+                <span class="hero-badge" id="heroBadge">继续追番 · EP 01</span>
+                <h2 class="hero-title" id="heroTitle">凌晨 3:15 · 论文还差 800 字</h2>
+                <p class="hero-desc" id="heroDesc">伦敦雨夜凌晨 3:15，论文还差 800 字，天亮前能全身而退吗？</p>
+                <button class="cta-btn amber full" id="heroPlayBtn">▶ 进入本集剧场</button>
+              </div>
+            </div>
+
+            <!-- Quick Feature Shortcuts -->
+            <div class="quick-grid">
+              <button class="quick-tile" id="quickBlindBtn">
+                <span class="q-ico">🙈</span>
+                <strong>纯画盲测</strong>
+                <span>遮字翻牌自检</span>
+              </button>
+              <button class="quick-tile" id="quickBookBtn">
+                <span class="q-ico">📓</span>
+                <strong>我的词库</strong>
+                <span id="quickBookSub">0 个待复习</span>
+              </button>
+              <button class="quick-tile" id="quickBadEndBtn">
+                <span class="q-ico">💀</span>
+                <strong>翻车彩蛋</strong>
+                <span id="quickBadEndSub">已收集 0/3</span>
+              </button>
+            </div>
+
+            <!-- 221B Flatmate Cast & Bond Carousel -->
+            <div class="section-head">
+              <h3>221B 室友档案</h3>
+              <span class="mini-sub-hint">点击试听英音</span>
+            </div>
+            <div class="cast-row" id="homeCastRow"></div>
+
+            <!-- Horizontal Highlight Carousel -->
+            <div class="section-head">
+              <h3>热门分集 · 伦敦日常</h3>
+              <button class="text-link" id="seeAllEpsBtn">全部 10 集 →</button>
+            </div>
+            <div class="h-carousel" id="homeCarousel"></div>
+          </section>
+
+          <!-- TAB 2: ALL EPISODES -->
+          <section class="main-tab-view" id="tab-episodes">
+            <div class="map-header">
+              <div class="map-header-top">
+                <h3>《221B 合租屋》全季剧单</h3>
+                <span class="map-progress-pill" id="seasonProgressPill">已通关 0/20</span>
+              </div>
+              <p>前 3 集免费试看 · 第一季与第二季已上线共 20 集</p>
+            </div>
+            <div class="ep-list" id="episodesList"></div>
+          </section>
+
+          <!-- TAB 3: VOCAB & REVIEW BOOK -->
+          <section class="main-tab-view" id="tab-vocab">
+            <div class="subpage-head">
+              <h2>📓 我的生词与已掌握词库</h2>
+              <p>点任意词组听原生伦敦英音，盲测没想起来的词会自动收进待复习</p>
+            </div>
+            <div id="vocabPageBody"></div>
+          </section>
+
+          <!-- TAB 4: PROFILE & PASS -->
+          <section class="main-tab-view" id="tab-profile">
+            <div class="profile-hero" id="profileSecretTrigger">
+              <img class="profile-avatar" src="assets/ep02_scene.webp" alt="林小满" />
+              <div>
+                <h3>林小满 · 留学追番学员</h3>
+                <span id="profileRankSub">连续打卡 1 天 · 累计 0 XP</span>
+              </div>
+            </div>
+            <div class="profile-stats-grid">
+              <div class="p-stat"><strong id="pCleared">0</strong><span>已通关集</span></div>
+              <div class="p-stat"><strong id="pMastered">0</strong><span>已掌握词</span></div>
+              <div class="p-stat"><strong id="pBadEnds">0/3</strong><span>翻车彩蛋</span></div>
+            </div>
+            <div class="pass-banner" id="profilePassCard">
+              <div>
+                <strong id="passStatusTitle">全季通行证 · ¥29.9</strong>
+                <span id="passStatusSub">解锁全季剧集、考场范答与全部更新</span>
+              </div>
+              <button class="cta-btn amber" id="profileUnlockBtn">去解锁</button>
+            </div>
+            <div class="wx-box" style="margin-top:10px;">
+              <span>购课 / 售后 / 进打卡群：微信 <strong>blocksxxxx7</strong></span>
+              <button class="cta-btn" id="profileCopyWxBtn" style="padding:6px 10px;font-size:11.5px;">复制</button>
+            </div>
+
+            <!-- FAQ & Compliance Section -->
+            <div class="faq-box">
+              <h4>常见问题与售后说明</h4>
+              <details class="faq-item">
+                <summary>通行证买断后有效期多久？</summary>
+                <p>一次买断永久有效，包含后续所有新增剧集与考场实战包，无任何隐形续费。</p>
+              </details>
+              <details class="faq-item">
+                <summary>换手机或清缓存怎么找回权限？</summary>
+                <p>凭购买时的激活码或订单截图联系微信客服 <strong>blocksxxxx7</strong>，1 分钟内免费协助找回。</p>
+              </details>
+              <details class="faq-item">
+                <summary>适合什么英语基础的同学？</summary>
+                <p>雅思 5.5–6.5 想冲 7.0–8.0 的考鸭与准留学生最适配，所有剧集均配 0.8x/1.0x 原生英音与双语切换。</p>
+              </details>
+            </div>
+          </section>
+        </div>
+
+        <!-- Native App Bottom Tab Bar -->
+        <nav class="bottom-nav" role="tablist">
+          <button class="bnav-btn active" data-maintab="home">
+            <span class="bnav-ico">🏠</span>
+            <span>首页</span>
+          </button>
+          <button class="bnav-btn" data-maintab="episodes">
+            <span class="bnav-ico">🎬</span>
+            <span>剧集</span>
+          </button>
+          <button class="bnav-btn" data-maintab="vocab">
+            <span class="bnav-ico">📓</span>
+            <span>词库</span>
+          </button>
+          <button class="bnav-btn" data-maintab="profile">
+            <span class="bnav-ico">👤</span>
+            <span>我的</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ================= EPISODE PLAYER SHELL (Immersive Study Mode) ================= -->
+      <div class="player-shell" id="playerShell">
+        <header class="hud-bar">
+          <button class="back-btn" id="backHomeBtn">← 首页</button>
+          <div class="hud-ep">
+            <span class="ep-pill" id="hudEpNum">EP 01</span>
+            <span class="ep-name" id="hudEpTitle">凌晨 3:15</span>
+          </div>
+          <div class="hud-stats">
+            <span class="stat-chip xp" id="hudXp">⚡ 0</span>
+            <button class="icon-btn" id="soundToggleBtn" title="开关音效">🔊</button>
+          </div>
+        </header>
+
+        <!-- 4-Step Episode Learning Flow -->
+        <nav class="stage-tabs" role="tablist">
+          <button class="stage-tab active" data-stage="explore">
+            <span class="tab-num">STEP 1</span>
+            <span>分镜点词</span>
+          </button>
+          <button class="stage-tab" data-stage="crisis">
+            <span class="tab-num">STEP 2</span>
+            <span>剧情抉择</span>
+          </button>
+          <button class="stage-tab" data-stage="boss">
+            <span class="tab-num">STEP 3</span>
+            <span>混合闯关</span>
+          </button>
+          <button class="stage-tab" data-stage="exam">
+            <span class="tab-num">STEP 4</span>
+            <span>考场实战</span>
+          </button>
+        </nav>
+
+        <div class="app-body">
+          <!-- STEP 1: MULTI-SCENE STORYBOARD EXPLORE -->
+          <section class="view-panel active" id="panel-explore">
+            <div class="mode-switch-bar" role="group">
+              <button class="mode-switch-btn active" id="studyModeBtn">👀 看词点读</button>
+              <button class="mode-switch-btn" id="blindModeBtn">🙈 盲测翻牌</button>
+            </div>
+
+            <!-- Storyboard Switcher + Quick Tools -->
+            <div class="storyboard-bar" id="storyboardBar"></div>
+
+            <div class="story-strip">
+              <img class="story-avatar" id="storyAvatar" src="assets/ep01_scene1.webp" alt="林小满" />
+              <p id="exploreHint"></p>
+            </div>
+
+            <div class="scene-stage" id="sceneStage">
+              <img class="scene-artwork" id="sceneImg" src="assets/ep01_scene1.webp" alt="剧集分镜" />
+              <svg class="hotspot-lines" id="hotspotLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+              <div id="hotspotsLayer"></div>
+            </div>
+
+            <div class="scene-footer-bar">
+              <div class="mastery-info">
+                <div class="row-top">
+                  <span id="masteryLabel">本集已掌握</span>
+                  <span id="masteryCount">0 / 8</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="masteryBar" style="width: 0%;"></div>
+                </div>
+              </div>
+              <button class="cta-btn amber" id="goCrisisBtn">进剧情抉择 →</button>
+            </div>
+          </section>
+
+          <!-- STEP 2: STORY CRISIS -->
+          <section class="view-panel" id="panel-crisis">
+            <div id="crisisContainer"></div>
+          </section>
+
+          <!-- STEP 3: MIXED DEEP CHALLENGE -->
+          <section class="view-panel" id="panel-boss">
+            <div id="bossContainer"></div>
+          </section>
+
+          <!-- STEP 4: IELTS EXAM PRACTICE PACK -->
+          <section class="view-panel" id="panel-exam">
+            <div id="examContainer"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Reusable Bottom Sheet -->
+      <div class="sheet-backdrop" id="sheetBackdrop"></div>
+      <div class="word-sheet" id="wordSheet">
+        <div class="sheet-handle"></div>
+        <div id="sheetContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="season1_extra.js"></script>
+  <script src="episodes/ep11_20.js"></script>
+  <script src="episodes/vn_audio_map.js"></script>
+  <script src="commerce.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
