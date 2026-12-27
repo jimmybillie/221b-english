@@ -2,12 +2,25 @@
 window.COMMERCE = (() => {
   // 留空即走“0 成本本地校验模式”；填入你的免费 Supabase 项目 URL 和 Anon Key 即可秒切云端防白嫖核销与跨设备同步
   const CONFIG = {
-    SUPABASE_URL: "",
-    SUPABASE_ANON_KEY: "",
+    SUPABASE_URL: "https://onbgqeidkukddvtiaxym.supabase.co",
+    SUPABASE_ANON_KEY: "sb_publishable_o6lE5mr_LPZPIZkNvFfXeQ_XbxDcfrY",
     WECHAT_ID: "blocksxxxx7",
     PRICE_NOW: "¥29.9",
     PRICE_ORIG: "¥99"
   };
+
+  function buildHeaders(extra = {}) {
+    const h = {
+      apikey: CONFIG.SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      ...extra
+    };
+    // Legacy JWT anon keys use Authorization Bearer; new sb_publishable_ keys only need apikey
+    if (CONFIG.SUPABASE_ANON_KEY.startsWith("eyJ")) {
+      h.Authorization = `Bearer ${CONFIG.SUPABASE_ANON_KEY}`;
+    }
+    return h;
+  }
 
   const ANALYTICS_KEY = "theater_funnel_v1";
 
@@ -31,12 +44,7 @@ window.COMMERCE = (() => {
     if (CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY) {
       fetch(`${CONFIG.SUPABASE_URL}/rest/v1/funnel_events`, {
         method: "POST",
-        headers: {
-          apikey: CONFIG.SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        },
+        headers: buildHeaders({ Prefer: "return=minimal" }),
         body: JSON.stringify({ event_name: eventName, detail })
       }).catch(() => {});
     }
@@ -68,11 +76,7 @@ window.COMMERCE = (() => {
       try {
         const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/redeem_activation_code`, {
           method: "POST",
-          headers: {
-            apikey: CONFIG.SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`,
-            "Content-Type": "application/json"
-          },
+          headers: buildHeaders(),
           body: JSON.stringify({ p_code: code, p_account: accountId || "web_user" })
         });
         const data = await res.json();
