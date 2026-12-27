@@ -303,7 +303,7 @@
     if (castRow && window.CAST_DATA) {
       castRow.innerHTML = window.CAST_DATA.map(c => {
         const av = c.avatarImg
-          ? `<div class="cast-avatar" style="background:${c.color}"><img src="${c.avatarImg}" alt="${c.name}" /></div>`
+          ? `<div class="cast-avatar" style="background:${c.color}"><img src="${c.avatarImg}" alt="${c.name}" loading="lazy" decoding="async" /></div>`
           : `<div class="cast-avatar" style="background:${c.color}">${c.avatarEmoji}</div>`;
         const lv = c.id === "harrison" ? `Lv.${state.vnProf >= 75 ? 2 : 1}` : "Lv.1";
         return `
@@ -337,7 +337,7 @@
         const locked = !item.free && !state.unlockedAll;
         return `
           <div class="h-card" data-open-ep="${i}">
-            <img src="${item.sceneImg}" alt="${item.num}" />
+            <img src="${item.sceneImg}" alt="${item.num}" loading="lazy" decoding="async" />
             <div class="h-card-body">
               <span class="ep-tag-chip" style="background:${th.accent};color:#fff;">${item.num}${locked ? " 🔒" : ""}</span>
               <strong>${item.title.split("·")[0].trim()}</strong>
@@ -408,7 +408,7 @@
         const isCleared = state.clearedEps.has(ep.id);
         const badgeClass = isLocked ? "lock" : isCurrent ? "playing" : "open";
         const badgeText = isLocked ? "🔒 通行证" : isCleared ? "✓ 已通关" : isCurrent ? "▶ 当前" : "▶ 免费玩";
-        const thumbHtml = `<img class="ep-thumb" src="${ep.sceneImg}" alt="${ep.num}" style="object-position:${meta.pos};filter:${meta.filter};" />`;
+        const thumbHtml = `<img class="ep-thumb" src="${ep.sceneImg}" alt="${ep.num}" loading="lazy" decoding="async" style="object-position:${meta.pos};filter:${meta.filter};" />`;
         return `
           <div class="ep-row ${isLocked ? "locked" : ""} ${isCurrent ? "current" : ""}" style="--ep-accent:${meta.accent}" data-idx="${idx}">
             ${thumbHtml}

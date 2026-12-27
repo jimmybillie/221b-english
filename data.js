@@ -96,7 +96,7 @@ window.SEASON_DATA = [
         band75: "A strong cup of coffee helps me boost concentration during late-night study sessions.",
         highlight: "boost concentration",
         synonyms: [{ en: "stay focused", cn: "保持专注" }, { en: "sharpen my focus", cn: "集中注意力" }],
-        tip: "不一定要硬塞俚语，boost concentration 在口语和写作里都极度自然、准确、百搭。",
+        tip: "boost concentration 精准自然，雅思口语和写作大作文都能直接套用。",
         audioPhrase: "assets/audio/p2_phrase.mp3", audioSent: "assets/audio/p2_sent.mp3",
         dotX: 21, dotY: 61, labelX: 23, labelY: 43
       },
@@ -1052,7 +1052,7 @@ window.SEASON_DATA = [
         situation: "妈妈发来消息：“宝贝出分了吗？你前阵子天天熬夜，妈都担心死了！”怎么报喜？",
         options: [
           { text: "Mom I passed with high marks, I am happy and want to sleep now.", tag: "太简略", isCorrect: false, replySender: "妈妈", replyText: "太好了！早点休息啊！", feedback: "虽然没毛病，但换成 8 分表达瞬间更有感染力。" },
-          { text: "It was nerve-racking, but I passed with flying colors! That really eased my mind — time to catch up on sleep!", tag: "高分报喜", isCorrect: true, replySender: "妈妈", replyText: "太棒啦！赶紧好好睡一觉，想去哪玩妈妈赞助！", feedback: "nerve-racking + pass with flying colors + ease my mind + catch up on，完美闭环。" }
+          { text: "It was nerve-racking, but I passed with flying colors! That really eased my mind — time to catch up on sleep!", tag: "高分报喜", isCorrect: true, replySender: "妈妈", replyText: "太棒啦！赶紧好好睡一觉，想去哪玩妈妈赞助！", feedback: "nerve-racking + pass with flying colors + ease my mind + catch up on，四个高分表达自然串起一整段话。" }
         ]
       }
     ],
