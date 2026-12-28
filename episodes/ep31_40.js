@@ -4944,9 +4944,9 @@
         "audio": "assets/audio/ep38_sb06.mp3",
         "chunks": [
           "He prepared",
-          "a calm, data-backed",
-          "counter-",
-          "offer."
+          "a calm,",
+          "data-backed",
+          "counter-offer."
         ]
       },
       {

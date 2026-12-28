@@ -6016,9 +6016,9 @@
         "audio": "assets/audio/ep30_sb02.mp3",
         "chunks": [
           "The audit log",
-          "caught the cheater",
-          "red-",
-          "handed."
+          "caught",
+          "the cheater",
+          "red-handed."
         ]
       },
       {

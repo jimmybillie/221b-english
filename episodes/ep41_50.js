@@ -5520,9 +5520,9 @@
         "audio": "assets/audio/ep49_sb06.mp3",
         "chunks": [
           "Careful financial planning",
-          "keeps any gap year",
-          "stress-",
-          "free."
+          "keeps any",
+          "gap year",
+          "stress-free."
         ]
       },
       {

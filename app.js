@@ -303,7 +303,7 @@
     if (castRow && window.CAST_DATA) {
       castRow.innerHTML = window.CAST_DATA.map(c => {
         const av = c.avatarImg
-          ? `<div class="cast-avatar" style="background:${c.color}"><img src="${c.avatarImg}" alt="${c.name}" loading="lazy" decoding="async" /></div>`
+          ? `<div class="cast-avatar" style="background:${c.color}"><img src="${c.avatarImg}" alt="${c.name}" decoding="async" /></div>`
           : `<div class="cast-avatar" style="background:${c.color}">${c.avatarEmoji}</div>`;
         const lv = c.id === "harrison" ? `Lv.${state.vnProf >= 75 ? 2 : 1}` : "Lv.1";
         return `
@@ -1223,7 +1223,7 @@
         </div>
         ${cfg.BUY_URL ? `<a class="cta-btn amber full" href="${cfg.BUY_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;">⚡ ${cfg.PRICE_NOW} 立即开通（24小时自动发码）</a>` : ""}
         <div class="redeem-row">
-          <input type="text" id="redeemInput" placeholder="输入激活码（格式：221B-XXXX-XXXX）" />
+          <input type="text" id="redeemInput" placeholder="请输入您的专属激活码" />
           <button class="cta-btn amber" id="redeemBtn">立即激活</button>
         </div>
         <div class="wx-box">
