@@ -1,4 +1,4 @@
-// 221B 合租屋 4 人反差群像档案（各自配独立英国原生神经声线）
+// 伦敦合租屋 4 人反差群像档案（各自配独立英国原生神经声线）
 window.CAST_DATA = [
   {
     id: "xiaoman",
@@ -50,7 +50,7 @@ window.CAST_DATA = [
   }
 ];
 
-// 《221B 合租屋》第一季 EP 01 - EP 10 完整商业 V1 数据集
+// 《伦敦合租屋》第一季 EP 01 - EP 10 完整商业 V1 数据集
 // 词源精选自工作区 4 份雅思权威词库（04 口语8分200搭配 + 03 7-9分100表达 + 02 ACL学术搭配 + 01 AWL570）
 window.SEASON_DATA = [
   {
@@ -161,7 +161,7 @@ window.SEASON_DATA = [
         dotX: 88, dotY: 42, labelX: 82, labelY: 32
       }
     ],
-    // 《221B 合租屋》终极融合互动剧（4角色原声 + 大脑三声部 + 一键中英 + 逆转裁判式精准组句反杀！）
+    // 《伦敦合租屋》终极融合互动剧（4角色原声 + 大脑三声部 + 一键中英 + 逆转裁判式精准组句反杀！）
     storyGraph: {
       startNode: "start",
       totalBadEnds: 3,
@@ -223,7 +223,7 @@ window.SEASON_DATA = [
         kitchen_twist: {
           img: "assets/ep06_scene.webp",
           mood: "good",
-          badge: "221B 厨房 · 意外撞见",
+          badge: "合租屋 厨房 · 意外撞见",
           time: "08:05 AM · 合租屋公共厨房",
           speaker: "新房东竟然是 Dr. Harrison！",
           audio: "assets/audio/vn_harrison_kitchen.mp3",

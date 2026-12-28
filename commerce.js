@@ -5,6 +5,7 @@ window.COMMERCE = (() => {
     SUPABASE_URL: "https://onbgqeidkukddvtiaxym.supabase.co",
     SUPABASE_ANON_KEY: "sb_publishable_o6lE5mr_LPZPIZkNvFfXeQ_XbxDcfrY",
     WECHAT_ID: "blocksxxxx7",
+    BUY_URL: "",
     PRICE_NOW: "¥29.9",
     PRICE_ORIG: "¥99"
   };

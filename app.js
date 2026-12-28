@@ -1141,6 +1141,12 @@
           <div class="result-cell"><strong>${state.clearedEps.size}/${SEASON.length}</strong><span>已通关集</span></div>
         </div>
         <div class="teaser-box">🎬 ${ep.nextTeaser}</div>
+        ${ep.free && !state.unlockedAll ? `
+        <div class="teaser-box" style="background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.42);text-align:left;margin-top:8px;">
+          <div style="font-size:12px;font-weight:700;color:#fde68a;margin-bottom:4px;">🎁 试玩通关福利（限时免费领）</div>
+          <div style="font-size:11.5px;line-height:1.5;opacity:0.92;">加老师微信 <strong>blocksxxxx7</strong> 备注【轻漫】，免费领《EP 01–03 高清双语复习词卡 PDF + 雅思口语 7.5 衔接句》。</div>
+          <button class="cta-btn" id="copyGiftWxBtn" style="margin-top:8px;padding:6px 12px;font-size:11.5px;background:rgba(255,255,255,0.18);">📋 一键复制微信号领 PDF</button>
+        </div>` : ""}
         <div style="display:flex;gap:8px;margin-bottom:8px;">
           <button class="cta-btn full" id="makePosterBtn" style="background:rgba(255,255,255,0.16);">📸 生成战绩海报</button>
           <button class="cta-btn full" id="retryBossBtn" style="background:rgba(255,255,255,0.1);">再刷一次</button>
@@ -1150,6 +1156,13 @@
     `;
     document.getElementById("makePosterBtn").addEventListener("click", () => generatePoster(ep, rank, title));
     document.getElementById("retryBossBtn").addEventListener("click", () => { state.bossStarted = false; state.bossFinished = false; renderBoss(); });
+    const giftWxBtn = document.getElementById("copyGiftWxBtn");
+    if (giftWxBtn) giftWxBtn.addEventListener("click", () => {
+      window.COMMERCE?.track("copy_wx", "ep_gift_hook");
+      navigator.clipboard?.writeText("blocksxxxx7").catch(() => {});
+      playSfx("good");
+      showToast("已复制微信号 blocksxxxx7，去微信备注【轻漫】领 PDF");
+    });
     const nextBtn = document.getElementById("nextEpBtn");
     if (nextBtn) nextBtn.addEventListener("click", () => openEpisode(state.epIdx + 1));
     const homeBtn = document.getElementById("goHomeDoneBtn");
@@ -1171,13 +1184,13 @@
       ctx.fillStyle = grad; ctx.fillRect(0, 420, 750, 240);
       ctx.fillStyle = "#e78630"; ctx.beginPath(); ctx.arc(110, 710, 54, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#1c1613"; ctx.font = "900 62px -apple-system, PingFang SC, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(rank, 110, 713);
-      ctx.textAlign = "left"; ctx.fillStyle = "#f8c48a"; ctx.font = "700 24px -apple-system, PingFang SC, sans-serif"; ctx.fillText(`《留学生生存剧场》· ${ep.num} 通关战绩`, 190, 682);
+      ctx.textAlign = "left"; ctx.fillStyle = "#f8c48a"; ctx.font = "700 24px -apple-system, PingFang SC, sans-serif"; ctx.fillText(`《轻漫英语》· ${ep.num} 通关战绩`, 190, 682);
       ctx.fillStyle = "#ffffff"; ctx.font = "800 38px -apple-system, PingFang SC, sans-serif"; ctx.fillText(title, 190, 734);
       ctx.fillStyle = "rgba(255,255,255,0.78)"; ctx.font = "500 24px -apple-system, PingFang SC, sans-serif"; ctx.fillText(`${ep.title} · 累计 ${state.xp} XP · 连续打卡 ${state.streak} 天`, 56, 820);
       ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(56, 868, 638, 86);
-      ctx.fillStyle = "#ffd399"; ctx.font = "700 23px -apple-system, PingFang SC, sans-serif"; ctx.fillText("雅思 7.5+ 追番闯关背单词 · 微信 blocksxxxx7 领试玩码", 82, 912);
+      ctx.fillStyle = "#ffd399"; ctx.font = "700 22px -apple-system, PingFang SC, sans-serif"; ctx.fillText("轻漫英语 · comic.silverportsupply.com · 微信 blocksxxxx7", 72, 912);
       const dataUrl = canvas.toDataURL("image/png");
-      sheetContent.innerHTML = `<h3 class="sheet-phrase" style="font-size:16.5px;margin-bottom:10px;">📸 通关战绩海报已生成</h3><img class="poster-preview-img" src="${dataUrl}" alt="战绩海报" /><a class="cta-btn amber full" href="${dataUrl}" download="留学生生存剧场_${ep.num}.png" style="display:block;text-align:center;text-decoration:none;">保存高清海报发朋友圈 / 小红书</a>`;
+      sheetContent.innerHTML = `<h3 class="sheet-phrase" style="font-size:16.5px;margin-bottom:10px;">📸 通关战绩海报已生成</h3><img class="poster-preview-img" src="${dataUrl}" alt="战绩海报" /><a class="cta-btn amber full" href="${dataUrl}" download="轻漫英语_${ep.num}.png" style="display:block;text-align:center;text-decoration:none;">保存高清海报发朋友圈 / 小红书</a>`;
       openSheet();
     };
     img.src = ep.sceneImg;
@@ -1189,24 +1202,25 @@
     sheetContent.innerHTML = `
       <div style="text-align:center;">
         <span class="sheet-tag">解锁 ${epNum} 及全季内容</span>
-        <h3 class="sheet-phrase" style="font-size:18.5px;">221B 合租屋 · 全季通行证</h3>
+        <h3 class="sheet-phrase" style="font-size:18.5px;">轻漫英语 · 全季通行证</h3>
         <div class="benefit-list">
           <div class="benefit-row"><span class="b-chk">✓</span><span>解锁全季全部剧集与后续连载更新（免费仅含前 3 集）</span></div>
           <div class="benefit-row"><span class="b-chk">✓</span><span>全套 4 角色英国原生英音配音 + 多分支反击剧情</span></div>
           <div class="benefit-row"><span class="b-chk">✓</span><span>每集 60 秒雅思口语 Part 2 范答 + 大作文 Task 2 书面升级</span></div>
-          <div class="benefit-row"><span class="b-chk">✓</span><span>0.8x/1.0x 变速跟读录音对比 + 终身错题生词本</span></div>
+          <div class="benefit-row"><span class="b-chk">✓</span><span>附赠离线打印词表 + 备考答疑群 + 终身错题生词本</span></div>
         </div>
         <div class="price-card">
           <div><span class="price-now">${cfg.PRICE_NOW}</span><span class="price-old">${cfg.PRICE_ORIG}</span></div>
           <div style="font-size:11.5px;color:var(--amber-deep);font-weight:600;margin-top:4px;">早鸟一次性买断 · 无隐形续费 · 售后无忧</div>
         </div>
+        ${cfg.BUY_URL ? `<a class="cta-btn amber full" href="${cfg.BUY_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;">⚡ ${cfg.PRICE_NOW} 立即开通（24小时自动发码）</a>` : ""}
         <div class="redeem-row">
           <input type="text" id="redeemInput" placeholder="输入激活码（格式：221B-XXXX-XXXX）" />
           <button class="cta-btn amber" id="redeemBtn">立即激活</button>
         </div>
         <div class="wx-box">
-          <span>还没有激活码？加微信 <strong>${cfg.WECHAT_ID}</strong> 购买/咨询</span>
-          <button class="cta-btn" id="copyWxBtn" style="padding:6px 10px;font-size:11.5px;">复制微信</button>
+          <span>加老师微信 <strong>${cfg.WECHAT_ID}</strong> 购码 + 领打印词表</span>
+          <button class="cta-btn" id="copyWxBtn" style="padding:6px 10px;font-size:11.5px;">一键复制</button>
         </div>
       </div>
     `;
@@ -1362,6 +1376,12 @@
         `
           )
           .join("")}
+        <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:#fef3c7;border:1px solid #fcd34d;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:11.5px;color:#78350f;line-height:1.45;">
+            <strong>🎙️ 免费真人发音诊断</strong><br/>不确定读得够不够 7 分？发录音给微信 <strong>blocksxxxx7</strong>，免费送 1 次口语纠音建议。
+          </div>
+          <button class="cta-btn" id="copyVoiceDiagWxBtn" style="padding:6px 10px;font-size:11px;white-space:nowrap;flex-shrink:0;">复制微信</button>
+        </div>
       </div>
     `;
 
@@ -1386,6 +1406,13 @@
     // Wire Task 2 audio
     document.getElementById("playTask2Btn").addEventListener("click", e => {
       playVoice(pack.task2Audio, pack.task2Sentence, e.currentTarget, null, null, 1.0);
+    });
+    const diagBtn = document.getElementById("copyVoiceDiagWxBtn");
+    if (diagBtn) diagBtn.addEventListener("click", () => {
+      window.COMMERCE?.track("copy_wx", "exam_voice_diag");
+      navigator.clipboard?.writeText("blocksxxxx7").catch(() => {});
+      playSfx("good");
+      showToast("已复制微信号 blocksxxxx7，发录音即可免费领诊断");
     });
 
     // Wire Shadowing playback + mic recording

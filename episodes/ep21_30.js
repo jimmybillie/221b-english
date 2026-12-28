@@ -12,8 +12,8 @@
     "pos": "50% 22%",
     "title": "校园论坛风波 · 谣言澄清",
     "free": false,
-    "location": "221B 客厅 · 伦敦深夜热帖",
-    "openingHook": "匿名论坛突然爆出关于林小满论文的失实截图，短短两小时转发过千，Chloe 立刻拉起 221B 应急复盘。",
+    "location": "合租屋 客厅 · 伦敦深夜热帖",
+    "openingHook": "匿名论坛突然爆出关于林小满论文的失实截图，短短两小时转发过千，Chloe 立刻拉起 合租屋 应急复盘。",
     "nextTeaser": "下集预告：谣言刚压下去，下周三门作业加实习汇报撞车，时间管理大考来了……",
     "sceneImg": "assets/ep06_scene.webp",
     "crisisImg": "assets/ep01_scene1.webp",
@@ -21,7 +21,7 @@
       {
         "title": "分镜 1/2 · 谣言澄清局",
         "img": "assets/ep06_scene.webp",
-        "caption": "匿名论坛突然爆出关于林小满论文的失实截图，短短两小时转发过千，Chloe 立刻拉起 221B 应急复盘。",
+        "caption": "匿名论坛突然爆出关于林小满论文的失实截图，短短两小时转发过千，Chloe 立刻拉起 合租屋 应急复盘。",
         "ids": [
           "ep21_1",
           "ep21_2",
@@ -267,7 +267,7 @@
           "img": "assets/ep06_scene.webp",
           "mood": "neutral",
           "badge": "第 1 幕 · 谣言澄清局",
-          "time": "21:40 PM · 221B 客厅",
+          "time": "21:40 PM · 合租屋 客厅",
           "speaker": "Chloe 举着手机冲进客厅",
           "enLine": "An anonymous post about your seminar paper is spreading like wildfire — people are jumping to conclusions without verifying the facts.",
           "enAudio": "assets/audio/ep21_vn_start.mp3",
@@ -296,7 +296,7 @@
           "mood": "bad",
           "badEndId": "ep21_be1",
           "badge": "💀 翻车彩蛋 · 踩坑重来",
-          "time": "21:40 PM · 221B 客厅",
+          "time": "21:40 PM · 合租屋 客厅",
           "speaker": "现场陷入尴尬",
           "enLine": "That didn't quite land the way you hoped.",
           "enAudio": "assets/audio/ep21_vn_bad.mp3",
@@ -316,7 +316,7 @@
           "mood": "neutral",
           "isObjection": true,
           "badge": "⚖️ 现场反击 · 精准组句",
-          "time": "21:40 PM · 221B 客厅",
+          "time": "21:40 PM · 合租屋 客厅",
           "speaker": "学生会干事私信核实",
           "enLine": "Several students forwarded this screenshot to the department. What is your official response?",
           "enAudio": "assets/audio/ep21_vn_obj.mp3",
@@ -338,7 +338,7 @@
           "mood": "good",
           "isEnding": true,
           "badge": "🏆 EP 21 剧情通关",
-          "time": "21:40 PM · 221B 客厅",
+          "time": "21:40 PM · 合租屋 客厅",
           "speaker": "完美收官",
           "enLine": "That timeline clears the air completely. The moderators have already removed the misleading post.",
           "enAudio": "assets/audio/ep21_vn_win.mp3",
@@ -716,24 +716,24 @@
       },
       {
         "id": "ep22_3",
-        "phrase": "strike a balance",
-        "phonetic": "/straɪk ə ˈbæləns/",
-        "cn": "找到平衡点",
-        "tag": "7.5 万能",
-        "band55": "It is hard to do both study and part-time work well.",
-        "band75": "University students often struggle to strike a balance between study and rest.",
-        "highlight": "strike a balance",
+        "phrase": "juggle multiple commitments",
+        "phonetic": "/ˈdʒʌɡl ˈmʌltɪpl kəˈmɪtmənts/",
+        "cn": "同时兼顾多项事务",
+        "tag": "7.5 高频",
+        "band55": "It is hard to handle both study and part-time work at once.",
+        "band75": "University students often struggle to juggle multiple commitments during exam season.",
+        "highlight": "juggle multiple commitments",
         "synonyms": [
           {
-            "en": "find a middle ground",
-            "cn": "找到折中点"
+            "en": "balance competing demands",
+            "cn": "平衡多重需求"
           },
           {
-            "en": "maintain equilibrium",
-            "cn": "保持平衡"
+            "en": "manage parallel workloads",
+            "cn": "处理并行任务"
           }
         ],
-        "tip": "雅思口语 Part 3 与大作文双边讨论题的黄金搭配。",
+        "tip": "juggle 搭配 commitments 精准描绘“多线并进”，雅思口语和写作极常用。",
         "audioPhrase": "assets/audio/ep22_3_p.mp3",
         "audioSent": "assets/audio/ep22_3_s.mp3",
         "dotX": 76,
@@ -975,7 +975,7 @@
         "audio": "assets/audio/ep22_1_p.mp3",
         "choices": [
           "prioritise tasks",
-          "strike a balance",
+          "juggle multiple commitments",
           "cut corners",
           "stay on track"
         ]
@@ -1015,7 +1015,7 @@
         "answer": "fall behind schedule",
         "audio": "assets/audio/ep22_6_p.mp3",
         "choices": [
-          "strike a balance",
+          "juggle multiple commitments",
           "fall behind schedule",
           "stay on track",
           "delegate responsibility"
@@ -1032,7 +1032,7 @@
         "choices": [
           "cut corners",
           "prioritise tasks",
-          "strike a balance",
+          "juggle multiple commitments",
           "stay on track"
         ]
       },
@@ -1080,14 +1080,14 @@
       {
         "wave": 3,
         "type": "build",
-        "cnHint": "组句 3/10：在学业和工作间找到平衡需要自律。",
-        "answer": "It takes discipline to strike a balance between study and work.",
+        "cnHint": "组句 3/10：从容兼顾多项事务需要自律。",
+        "answer": "It takes discipline to juggle multiple commitments calmly.",
         "audio": "assets/audio/ep22_sb03.mp3",
         "chunks": [
           "It takes discipline",
-          "to strike a balance",
-          "between",
-          "study and work."
+          "to juggle",
+          "multiple commitments",
+          "calmly."
         ]
       },
       {
@@ -1189,14 +1189,14 @@
       "part2Highlights": [
         "prioritise tasks",
         "meet a tight deadline",
-        "strike a balance",
+        "juggle multiple commitments",
         "delegate responsibility",
         "cut corners",
         "fall behind schedule",
         "stay on track",
         "make the most of"
       ],
-      "part2Text": "Last month, two essays and a group presentation landed in the same week, so I had to manage every hour carefully to meet a tight deadline. At first, I felt overwhelmed and worried I might fall behind schedule. Instead of staying up all night, I sat down on Sunday evening to prioritise tasks based on their deadlines and difficulty. For the group project, we agreed to delegate responsibility clearly so nobody had to carry the whole load or cut corners on research. I also set short daily goals to stay on track and make the most of my morning hours. That structured week taught me how to strike a balance between efficiency and rest.",
+      "part2Text": "Last month, two essays and a group presentation landed in the same week, so I had to manage every hour carefully to meet a tight deadline. At first, I felt overwhelmed and worried I might fall behind schedule. Instead of staying up all night, I sat down on Sunday evening to prioritise tasks based on their deadlines and difficulty. For the group project, we agreed to delegate responsibility clearly so nobody had to carry the whole load or cut corners on research. I also set short daily goals to stay on track and make the most of my morning hours. That structured week taught me how to juggle multiple commitments without losing my calm.",
       "part2Outline": "① 忙碌背景（两篇论文加小组展示撞周）→ ② 拆解策略（周日晚先排优先级，再合理分工）→ ③ 执行防坑（不熬夜、不偷工减料、晨间高效推进）→ ④ 收获感悟（学会在效率与休息间找平衡）。",
       "task2Pairs": [
         {
@@ -1204,8 +1204,8 @@
           "written": "allocate time according to strategic importance"
         },
         {
-          "spoken": "strike a balance",
-          "written": "achieve a sustainable equilibrium"
+          "spoken": "juggle multiple commitments",
+          "written": "coordinate competing responsibilities"
         },
         {
           "spoken": "cut corners",
@@ -1225,8 +1225,8 @@
           "audio": "assets/audio/ep22_sb01.mp3"
         },
         {
-          "en": "It takes discipline to strike a balance between study and work.",
-          "cn": "在学业和工作间找到平衡需要自律。",
+          "en": "It takes discipline to juggle multiple commitments calmly.",
+          "cn": "从容兼顾多项事务需要自律。",
           "audio": "assets/audio/ep22_sb03.mp3"
         },
         {
@@ -1248,7 +1248,7 @@
     "pos": "50% 22%",
     "title": "伦敦月底吃土 · 理性消费",
     "free": false,
-    "location": "221B 餐桌 · 月底账单复盘",
+    "location": "合租屋 餐桌 · 月底账单复盘",
     "openingHook": "伦敦房租、交通卡加外卖账单叠在一起，林小满对着手机银行倒吸一口凉气，Oliver 拿出自己的记账表教你理性消费。",
     "nextTeaser": "下集预告：生活费稳住了，但小组讨论里有人偷偷拿 AI 直接交初稿，引发激烈争论……",
     "sceneImg": "assets/ep02_scene.webp",
@@ -1307,24 +1307,24 @@
       },
       {
         "id": "ep23_2",
-        "phrase": "impulse buying",
-        "phonetic": "/ˈɪmpʌls ˈbaɪɪŋ/",
-        "cn": "冲动消费",
-        "tag": "雅思高频",
-        "band55": "People often buy things suddenly without thinking.",
-        "band75": "Flash sales and targeted ads frequently trigger impulse buying among young shoppers.",
-        "highlight": "impulse buying",
+        "phrase": "splurge on non-essentials",
+        "phonetic": "/splɜːdʒ ɒn ˌnɒn ɪˈsenʃlz/",
+        "cn": "在非必需品上大手花钱",
+        "tag": "消费高频",
+        "band55": "People often spend too much money on things they do not really need.",
+        "band75": "Flash sales frequently tempt young shoppers to splurge on non-essentials.",
+        "highlight": "splurge on non-essentials",
         "synonyms": [
           {
-            "en": "spontaneous spending",
-            "cn": "即兴花钱"
+            "en": "overspend on luxuries",
+            "cn": "在奢侈品上超支"
           },
           {
-            "en": "unplanned purchases",
-            "cn": "计划外购物"
+            "en": "indulge in unplanned treats",
+            "cn": "放纵买计划外好物"
           }
         ],
-        "tip": "雅思口语和写作讨论网购、广告影响时的必考词组。",
+        "tip": "splurge 精准形容“一时兴起挥霍一笔”，口语极自然。",
         "audioPhrase": "assets/audio/ep23_2_p.mp3",
         "audioSent": "assets/audio/ep23_2_s.mp3",
         "dotX": 22,
@@ -1334,24 +1334,24 @@
       },
       {
         "id": "ep23_3",
-        "phrase": "value for money",
-        "phonetic": "/ˈvæljuː fɔː ˈmʌni/",
-        "cn": "性价比",
-        "tag": "英式必备",
-        "band55": "This product is worth the price you pay.",
-        "band75": "Cooking at home offers much better value for money than ordering delivery every night.",
-        "highlight": "value for money",
+        "phrase": "cost-effective choice",
+        "phonetic": "/ˌkɒst ɪˈfektɪv tʃɔɪs/",
+        "cn": "高性价比之选",
+        "tag": "写作必备",
+        "band55": "Cooking at home is cheaper and better for the price.",
+        "band75": "Cooking at home is a far more cost-effective choice than ordering delivery every night.",
+        "highlight": "cost-effective choice",
         "synonyms": [
           {
-            "en": "cost-effectiveness",
-            "cn": "成本效益"
+            "en": "economical option",
+            "cn": "经济实惠的选择"
           },
           {
-            "en": "worth every penny",
-            "cn": "物有所值"
+            "en": "budget-friendly alternative",
+            "cn": "省钱替代方案"
           }
         ],
-        "tip": "英文里说“性价比”，千万别直译 cost performance，地道用法就是 value for money！",
+        "tip": "cost-effective 在雅思写作和商务英语中比 cheap 专业十倍。",
         "audioPhrase": "assets/audio/ep23_3_p.mp3",
         "audioSent": "assets/audio/ep23_3_s.mp3",
         "dotX": 76,
@@ -1415,24 +1415,24 @@
       },
       {
         "id": "ep23_6",
-        "phrase": "make ends meet",
-        "phonetic": "/meɪk endz miːt/",
-        "cn": "维持生计 / 收支相抵",
+        "phrase": "keep spending in check",
+        "phonetic": "/kiːp ˈspendɪŋ ɪn tʃek/",
+        "cn": "控制住日常开支",
         "tag": "写作高频",
-        "band55": "It is difficult to have enough money to pay all bills.",
-        "band75": "Without part-time income, some graduates struggle to make ends meet in London.",
-        "highlight": "make ends meet",
+        "band55": "A weekly limit helps me stop spending too much.",
+        "band75": "Setting a weekly card limit makes it much easier to keep spending in check.",
+        "highlight": "keep spending in check",
         "synonyms": [
           {
-            "en": "cover basic expenses",
-            "cn": "支付基本开销"
+            "en": "curb excessive outlay",
+            "cn": "抑制过度支出"
           },
           {
-            "en": "stay financially afloat",
-            "cn": "维持财务运转"
+            "en": "rein in expenses",
+            "cn": "收紧开销"
           }
         ],
-        "tip": "讨论生活成本、通胀、兼职打工时的经典高分表达。",
+        "tip": "keep ... in check 是英媒和雅思 8 分范文高频短语，百搭实用。",
         "audioPhrase": "assets/audio/ep23_6_p.mp3",
         "audioSent": "assets/audio/ep23_6_s.mp3",
         "dotX": 22,
@@ -1503,16 +1503,16 @@
           "img": "assets/ep02_scene.webp",
           "mood": "neutral",
           "badge": "第 1 幕 · 伦敦月底理财",
-          "time": "19:30 PM · 221B 餐桌",
+          "time": "19:30 PM · 合租屋 餐桌",
           "speaker": "Oliver 指着你的外卖和咖啡支出柱状图",
-          "enLine": "Small daily purchases add up fast in London. If you want to live within your means, watch out for impulse buying and hidden costs.",
+          "enLine": "Small daily purchases add up fast in London. If you want to live within your means, stop splurging on non-essentials and watch for hidden costs.",
           "enAudio": "assets/audio/ep23_vn_start.mp3",
           "text": "Oliver 泡了杯红茶：“光看单笔都不贵，但一个月加起来能顶半个月房租。下个月你打算怎么收紧预算？”",
           "choices": [
             {
               "tag": "🔵 理性精准",
               "tagType": "logic",
-              "text": "I will cut down on takeaways, look for better value for money, and set aside savings for a rainy day.",
+              "text": "I will cut down on takeaways, pick more cost-effective choices, and set aside savings for a rainy day.",
               "next": "objection_node",
               "profDelta": 15,
               "energyDelta": 10
@@ -1532,7 +1532,7 @@
           "mood": "bad",
           "badEndId": "ep23_be1",
           "badge": "💀 翻车彩蛋 · 踩坑重来",
-          "time": "19:30 PM · 221B 餐桌",
+          "time": "19:30 PM · 合租屋 餐桌",
           "speaker": "现场陷入尴尬",
           "enLine": "That didn't quite land the way you hoped.",
           "enAudio": "assets/audio/ep23_vn_bad.mp3",
@@ -1552,19 +1552,19 @@
           "mood": "neutral",
           "isObjection": true,
           "badge": "⚖️ 现场反击 · 精准组句",
-          "time": "19:30 PM · 221B 餐桌",
+          "time": "19:30 PM · 合租屋 餐桌",
           "speaker": "Chloe 邀你周末去高价网红餐厅",
           "enLine": "Everyone is going to that new Soho restaurant tonight — it's only sixty pounds each! Coming?",
           "enAudio": "assets/audio/ep23_vn_obj.mp3",
           "text": "既不想扫兴又要守住预算底线，用自然得体的英文委婉回应并提议替代方案：",
-          "objectionHint": "拼出整句：我这个月要精打细算，不如我们找家性价比更高的地方。",
-          "objectionAnswer": "I am tightening my belt this month, so let us pick a spot with better value for money.",
+          "objectionHint": "拼出整句：我这个月要精打细算，不如我们找个性价比更高的选择。",
+          "objectionAnswer": "I am tightening my belt this month, so let us pick a more cost-effective choice.",
           "objectionAudio": "assets/audio/ep23_sb09.mp3",
           "objectionChunks": [
             "I am",
             "tightening my belt",
-            "this month, so let us pick a spot",
-            "with better value for money."
+            "this month, so let us pick",
+            "a more cost-effective choice."
           ],
           "nextOnWin": "ending_true",
           "nextOnFail": "bad_1"
@@ -1574,7 +1574,7 @@
           "mood": "good",
           "isEnding": true,
           "badge": "🏆 EP 23 剧情通关",
-          "time": "19:30 PM · 221B 餐桌",
+          "time": "19:30 PM · 合租屋 餐桌",
           "speaker": "完美收官",
           "enLine": "Fair enough! Actually, that little noodle bar near Bloomsbury is half the price and way tastier.",
           "enAudio": "assets/audio/ep23_vn_win.mp3",
@@ -1593,7 +1593,7 @@
         "audio": "assets/audio/ep23_1_p.mp3",
         "choices": [
           "live within one's means",
-          "value for money",
+          "cost-effective choice",
           "cut down on",
           "save for a rainy day"
         ]
@@ -1605,21 +1605,21 @@
         "answer": "tighten one's belt",
         "audio": "assets/audio/ep23_4_p.mp3",
         "choices": [
-          "impulse buying",
+          "splurge on non-essentials",
           "tighten one's belt",
-          "make ends meet",
+          "keep spending in check",
           "hidden costs"
         ]
       },
       {
         "wave": 1,
         "type": "upgrade",
-        "prompt55": "People often buy things suddenly without thinking.",
-        "cnHint": "冲动消费",
-        "answer": "impulse buying",
+        "prompt55": "People often spend too much money on things they do not really need.",
+        "cnHint": "在非必需品上大手花钱",
+        "answer": "splurge on non-essentials",
         "audio": "assets/audio/ep23_2_p.mp3",
         "choices": [
-          "impulse buying",
+          "splurge on non-essentials",
           "live within one's means",
           "cut down on",
           "hidden costs"
@@ -1628,13 +1628,13 @@
       {
         "wave": 1,
         "type": "upgrade",
-        "prompt55": "It is difficult to have enough money to pay all bills.",
-        "cnHint": "维持生计 / 收支相抵",
-        "answer": "make ends meet",
+        "prompt55": "A weekly limit helps me stop spending too much.",
+        "cnHint": "控制住日常开支",
+        "answer": "keep spending in check",
         "audio": "assets/audio/ep23_6_p.mp3",
         "choices": [
-          "value for money",
-          "make ends meet",
+          "cost-effective choice",
+          "keep spending in check",
           "save for a rainy day",
           "tighten one's belt"
         ]
@@ -1650,7 +1650,7 @@
         "choices": [
           "cut down on",
           "live within one's means",
-          "value for money",
+          "cost-effective choice",
           "save for a rainy day"
         ]
       },
@@ -1664,9 +1664,9 @@
         "audio": "assets/audio/ep23_8_s.mp3",
         "choices": [
           "hidden costs",
-          "impulse buying",
+          "splurge on non-essentials",
           "tighten one's belt",
-          "make ends meet"
+          "keep spending in check"
         ]
       },
       {
@@ -1685,27 +1685,27 @@
       {
         "wave": 3,
         "type": "build",
-        "cnHint": "组句 2/10：网上限时闪购常常刺激冲动消费。",
-        "answer": "Online flash sales often encourage impulse buying.",
+        "cnHint": "组句 2/10：网上限时闪购常常诱使我们在非必需品上花钱。",
+        "answer": "Online flash sales often tempt us to splurge on non-essentials.",
         "audio": "assets/audio/ep23_sb02.mp3",
         "chunks": [
           "Online flash sales",
-          "often encourage",
-          "impulse",
-          "buying."
+          "often tempt us",
+          "to splurge on",
+          "non-essentials."
         ]
       },
       {
         "wave": 3,
         "type": "build",
-        "cnHint": "组句 3/10：自己做饭的性价比要高得多。",
-        "answer": "Home-cooked meals offer far better value for money.",
+        "cnHint": "组句 3/10：自己做饭是性价比高得多的选择。",
+        "answer": "Home-cooked meals are a much more cost-effective choice.",
         "audio": "assets/audio/ep23_sb03.mp3",
         "chunks": [
           "Home-cooked meals",
-          "offer far better",
-          "value for",
-          "money."
+          "are a much more",
+          "cost-effective",
+          "choice."
         ]
       },
       {
@@ -1737,14 +1737,14 @@
       {
         "wave": 4,
         "type": "build",
-        "cnHint": "组句 6/10：兼职工作能帮一些学生维持收支平衡。",
-        "answer": "Part-time work helps some students make ends meet.",
+        "cnHint": "组句 6/10：每周预算能帮你把开支控制住。",
+        "answer": "A weekly budget helps you keep spending in check.",
         "audio": "assets/audio/ep23_sb06.mp3",
         "chunks": [
-          "Part-time work",
-          "helps some students",
-          "make ends",
-          "meet."
+          "A weekly budget",
+          "helps you",
+          "keep spending",
+          "in check."
         ]
       },
       {
@@ -1776,25 +1776,25 @@
       {
         "wave": 4,
         "type": "build",
-        "cnHint": "组句 9/10：我这个月要精打细算，不如我们找家性价比更高的地方。",
-        "answer": "I am tightening my belt this month, so let us pick a spot with better value for money.",
+        "cnHint": "组句 9/10：我这个月要精打细算，不如我们找个性价比更高的选择。",
+        "answer": "I am tightening my belt this month, so let us pick a more cost-effective choice.",
         "audio": "assets/audio/ep23_sb09.mp3",
         "chunks": [
           "I am",
           "tightening my belt",
-          "this month, so let us pick a spot",
-          "with better value for money."
+          "this month, so let us pick",
+          "a more cost-effective choice."
         ]
       },
       {
         "wave": 4,
         "type": "build",
-        "cnHint": "组句 10/10：避免冲动消费能让你更容易守住预算。",
-        "answer": "Avoiding impulse buying makes it easier to stay on budget.",
+        "cnHint": "组句 10/10：记录日常账单能让你更容易守住预算。",
+        "answer": "Tracking daily bills makes it easier to stay on budget.",
         "audio": "assets/audio/ep23_sb10.mp3",
         "chunks": [
-          "Avoiding",
-          "impulse buying",
+          "Tracking",
+          "daily bills",
           "makes it easier",
           "to stay on budget."
         ]
@@ -1806,28 +1806,28 @@
       "part2Audio": "assets/audio/ep23_part2.mp3",
       "part2Highlights": [
         "live within one's means",
-        "impulse buying",
-        "value for money",
+        "splurge on non-essentials",
+        "cost-effective choice",
         "tighten one's belt",
         "cut down on",
-        "make ends meet",
+        "keep spending in check",
         "save for a rainy day",
         "hidden costs"
       ],
-      "part2Text": "After moving to London, I realised how easy it was to overspend without noticing. At first, I struggled to make ends meet because of impulse buying and small hidden costs like delivery fees. So I started a simple habit: reviewing my bank statement every Sunday night. Seeing the numbers clearly pushed me to cut down on takeaways and look for better value for money when grocery shopping. Whenever I felt tempted to buy something unnecessary, I reminded myself to live within my means and tighten my belt for bigger goals. Now I even manage to save for a rainy day every single month.",
-      "part2Outline": "① 痛点起因（初到伦敦因冲动消费和隐性配送费差点入不敷出）→ ② 养成习惯（每周日晚复盘银行账单）→ ③ 具体改变（减少外卖、看重性价比、量入为出）→ ④ 长期效果（每月都能存下应急资金）。",
+      "part2Text": "After moving to London, I realised how easy it was to overspend without noticing. At first, I struggled to keep spending in check because I would splurge on non-essentials and overlook hidden costs like delivery fees. So I started a simple habit: reviewing my bank statement every Sunday night. Seeing the numbers clearly pushed me to cut down on takeaways and make more cost-effective choices when grocery shopping. Whenever I felt tempted to buy something unnecessary, I reminded myself to live within my means and tighten my belt for bigger goals. Now I even manage to save for a rainy day every single month.",
+      "part2Outline": "① 痛点起因（初到伦敦在非必需品上花钱过多且忽略隐性费用）→ ② 养成习惯（每周日晚复盘银行账单）→ ③ 具体改变（减少外卖、选高性价比方案、控制开支）→ ④ 长期效果（每月都能存下应急资金）。",
       "task2Pairs": [
         {
           "spoken": "live within one's means",
           "written": "exercise financial restraint"
         },
         {
-          "spoken": "impulse buying",
-          "written": "unplanned consumer expenditure"
+          "spoken": "splurge on non-essentials",
+          "written": "indulge in discretionary spending"
         },
         {
-          "spoken": "value for money",
-          "written": "cost-effectiveness"
+          "spoken": "cost-effective choice",
+          "written": "economically viable option"
         },
         {
           "spoken": "save for a rainy day",
@@ -1843,13 +1843,13 @@
           "audio": "assets/audio/ep23_sb01.mp3"
         },
         {
-          "en": "Home-cooked meals offer far better value for money.",
-          "cn": "自己做饭的性价比要高得多。",
+          "en": "Home-cooked meals are a much more cost-effective choice.",
+          "cn": "自己做饭是性价比高得多的选择。",
           "audio": "assets/audio/ep23_sb03.mp3"
         },
         {
-          "en": "I am tightening my belt this month, so let us pick a spot with better value for money.",
-          "cn": "我这个月要精打细算，不如我们找家性价比更高的地方。",
+          "en": "I am tightening my belt this month, so let us pick a more cost-effective choice.",
+          "cn": "我这个月要精打细算，不如我们找个性价比更高的选择。",
           "audio": "assets/audio/ep23_sb09.mp3"
         }
       ]
@@ -1898,24 +1898,24 @@
     "hotspots": [
       {
         "id": "ep24_1",
-        "phrase": "double-edged sword",
-        "phonetic": "/ˌdʌbl edʒd ˈsɔːd/",
-        "cn": "双刃剑",
+        "phrase": "mixed blessing",
+        "phonetic": "/mɪkst ˈblesɪŋ/",
+        "cn": "有利有弊的事物",
         "tag": "科技必背",
-        "band55": "New technology has both good sides and bad sides.",
-        "band75": "Artificial intelligence is a double-edged sword that transforms both work and study.",
-        "highlight": "double-edged sword",
+        "band55": "New technology brings both helpful changes and new problems.",
+        "band75": "Artificial intelligence is a mixed blessing that reshapes both work and study.",
+        "highlight": "mixed blessing",
         "synonyms": [
-          {
-            "en": "mixed blessing",
-            "cn": "有利有弊的事物"
-          },
           {
             "en": "two-sided impact",
             "cn": "双面影响"
+          },
+          {
+            "en": "boon and burden",
+            "cn": "利弊共存"
           }
         ],
-        "tip": "讨论 AI、社交媒体、自动化等利弊类话题的王牌表达。",
+        "tip": "比 always good or bad 高级得多，讨论新科技与社会变迁极自然。",
         "audioPhrase": "assets/audio/ep24_1_p.mp3",
         "audioSent": "assets/audio/ep24_1_s.mp3",
         "dotX": 22,
@@ -1952,24 +1952,24 @@
       },
       {
         "id": "ep24_3",
-        "phrase": "rely heavily on",
-        "phonetic": "/rɪˈlaɪ ˈhevɪli ɒn/",
-        "cn": "过度依赖",
+        "phrase": "lean excessively on",
+        "phonetic": "/liːn ɪkˈsesɪvli ɒn/",
+        "cn": "过分倚重",
         "tag": "写作核心",
-        "band55": "Students depend too much on smart devices today.",
-        "band75": "Students who rely heavily on automated tools may lose confidence in their own writing.",
-        "highlight": "rely heavily on",
+        "band55": "Students depend too much on smart tools today.",
+        "band75": "Students who lean excessively on automated tools may lose confidence in their own writing.",
+        "highlight": "lean excessively on",
         "synonyms": [
           {
             "en": "become overly dependent on",
             "cn": "变得过度依赖"
           },
           {
-            "en": "lean excessively on",
-            "cn": "过分倚重"
+            "en": "over-rely on",
+            "cn": "过度依赖"
           }
         ],
-        "tip": "比 depend too much on 更紧凑自然，搭配副词 heavily 非常地道。",
+        "tip": "比 depend too much on 更有画面感和学术分寸感。",
         "audioPhrase": "assets/audio/ep24_3_p.mp3",
         "audioSent": "assets/audio/ep24_3_s.mp3",
         "dotX": 76,
@@ -2123,14 +2123,14 @@
           "badge": "第 1 幕 · AI 写稿争议",
           "time": "11:10 AM · 科技伦理研讨课",
           "speaker": "Dr. Harrison 敲了敲讲台抛出辩题",
-          "enLine": "Generative AI can streamline workflows, yet relying heavily on it raises serious ethical concerns. Where should universities draw the line?",
+          "enLine": "Generative AI can streamline workflows, yet leaning excessively on it raises serious ethical concerns. Where should universities draw the line?",
           "enAudio": "assets/audio/ep24_vn_start.mp3",
           "text": "全班目光转到你这边，教授点名让你发表看法。怎么给出一段客观辩证、不走极端的 7.5+ 高分观点？",
           "choices": [
             {
               "tag": "🔵 理性精准",
               "tagType": "logic",
-              "text": "AI is a double-edged sword: it boosts productivity for routine tasks, but we must protect critical thinking.",
+              "text": "AI is a mixed blessing: it boosts productivity for routine tasks, but we must protect critical thinking.",
               "next": "objection_node",
               "profDelta": 15,
               "energyDelta": 10
@@ -2175,11 +2175,11 @@
           "enLine": "If AI already summarises articles faster than humans, why shouldn't students let it draft their essays?",
           "enAudio": "assets/audio/ep24_vn_obj.mp3",
           "text": "轮到你反击！拼出一句有理有据的学术反驳：",
-          "objectionHint": "拼出整句：过度依赖 AI 会削弱独立思考，还会引发学术诚信担忧。",
-          "objectionAnswer": "Relying heavily on AI weakens critical thinking and raises serious ethical concerns.",
+          "objectionHint": "拼出整句：过分倚重 AI 会削弱独立思考，还会引发学术诚信担忧。",
+          "objectionAnswer": "Leaning excessively on AI weakens critical thinking and raises serious ethical concerns.",
           "objectionAudio": "assets/audio/ep24_sb09.mp3",
           "objectionChunks": [
-            "Relying heavily on AI",
+            "Leaning excessively on AI",
             "weakens",
             "critical thinking",
             "and raises serious ethical concerns."
@@ -2207,11 +2207,11 @@
         "wave": 1,
         "type": "listen",
         "cnHint": "听音选原词",
-        "answer": "double-edged sword",
+        "answer": "mixed blessing",
         "audio": "assets/audio/ep24_1_p.mp3",
         "choices": [
-          "double-edged sword",
-          "rely heavily on",
+          "mixed blessing",
+          "lean excessively on",
           "raise ethical concerns",
           "keep pace with"
         ]
@@ -2238,7 +2238,7 @@
         "audio": "assets/audio/ep24_2_p.mp3",
         "choices": [
           "streamline the workflow",
-          "double-edged sword",
+          "mixed blessing",
           "raise ethical concerns",
           "bridge the gap"
         ]
@@ -2251,7 +2251,7 @@
         "answer": "boost productivity",
         "audio": "assets/audio/ep24_6_p.mp3",
         "choices": [
-          "rely heavily on",
+          "lean excessively on",
           "boost productivity",
           "keep pace with",
           "critical thinking"
@@ -2267,8 +2267,8 @@
         "audio": "assets/audio/ep24_5_s.mp3",
         "choices": [
           "raise ethical concerns",
-          "double-edged sword",
-          "rely heavily on",
+          "mixed blessing",
+          "lean excessively on",
           "keep pace with"
         ]
       },
@@ -2290,14 +2290,14 @@
       {
         "wave": 3,
         "type": "build",
-        "cnHint": "组句 1/10：人工智能显然是一把双刃剑。",
-        "answer": "Artificial intelligence is clearly a double-edged sword.",
+        "cnHint": "组句 1/10：人工智能显然是一件有利有弊的事物。",
+        "answer": "Artificial intelligence is clearly a mixed blessing.",
         "audio": "assets/audio/ep24_sb01.mp3",
         "chunks": [
           "Artificial intelligence",
           "is clearly",
-          "a double-edged",
-          "sword."
+          "a mixed",
+          "blessing."
         ]
       },
       {
@@ -2316,12 +2316,12 @@
       {
         "wave": 3,
         "type": "build",
-        "cnHint": "组句 3/10：我们不应该过度依赖自动生成的答案。",
-        "answer": "We should not rely heavily on automated answers.",
+        "cnHint": "组句 3/10：我们不应该过分倚重自动生成的答案。",
+        "answer": "We should not lean excessively on automated answers.",
         "audio": "assets/audio/ep24_sb03.mp3",
         "chunks": [
           "We should not",
-          "rely heavily on",
+          "lean excessively on",
           "automated",
           "answers."
         ]
@@ -2394,11 +2394,11 @@
       {
         "wave": 4,
         "type": "build",
-        "cnHint": "组句 9/10：过度依赖 AI 会削弱独立思考，还会引发学术诚信担忧。",
-        "answer": "Relying heavily on AI weakens critical thinking and raises serious ethical concerns.",
+        "cnHint": "组句 9/10：过分倚重 AI 会削弱独立思考，还会引发学术诚信担忧。",
+        "answer": "Leaning excessively on AI weakens critical thinking and raises serious ethical concerns.",
         "audio": "assets/audio/ep24_sb09.mp3",
         "chunks": [
-          "Relying heavily on AI",
+          "Leaning excessively on AI",
           "weakens",
           "critical thinking",
           "and raises serious ethical concerns."
@@ -2423,24 +2423,24 @@
       "part2TopicCn": "描述一项你在学习或工作中觉得很有用的科技工具（雅思口语 Part 2 高频真题）",
       "part2Audio": "assets/audio/ep24_part2.mp3",
       "part2Highlights": [
-        "double-edged sword",
+        "mixed blessing",
         "streamline the workflow",
-        "rely heavily on",
+        "lean excessively on",
         "critical thinking",
         "raise ethical concerns",
         "boost productivity",
         "keep pace with",
         "bridge the gap"
       ],
-      "part2Text": "A piece of technology I use almost every day is an AI-assisted note organiser for my university research. Honestly, I see AI as a double-edged sword. On the positive side, it helps streamline the workflow by sorting readings and formatting references, which can really boost productivity during busy weeks. It also helps bridge the gap when I need to understand unfamiliar technical terms quickly. However, I am careful not to rely heavily on it for writing arguments, because doing so weakens critical thinking and can raise ethical concerns in academia. Overall, it is a great tool as long as we keep pace with technology while staying in control.",
-      "part2Outline": "① 介绍工具（AI 文献整理工具）→ ② 辩证定调（双刃剑）→ ③ 正面价值（优化流程、提升效率、快速跨学科入门）→ ④ 使用边界（不依赖它代写论点，守住批判性思维与学术伦理）。",
+      "part2Text": "A piece of technology I use almost every day is an AI-assisted note organiser for my university research. Honestly, I see AI as a mixed blessing. On the positive side, it helps streamline the workflow by sorting readings and formatting references, which can really boost productivity during busy weeks. It also helps bridge the gap when I need to understand unfamiliar technical terms quickly. However, I am careful not to lean excessively on it for writing arguments, because doing so weakens critical thinking and can raise ethical concerns in academia. Overall, it is a great tool as long as we keep pace with technology while staying in control.",
+      "part2Outline": "① 介绍工具（AI 文献整理工具）→ ② 辩证定调（有利有弊）→ ③ 正面价值（优化流程、提升效率、快速跨学科入门）→ ④ 使用边界（不过分倚重它代写论点，守住批判性思维与学术伦理）。",
       "task2Pairs": [
         {
-          "spoken": "double-edged sword",
+          "spoken": "mixed blessing",
           "written": "a development with both merits and drawbacks"
         },
         {
-          "spoken": "rely heavily on",
+          "spoken": "lean excessively on",
           "written": "exhibit excessive dependence on"
         },
         {
@@ -2456,18 +2456,18 @@
       "task2Audio": "assets/audio/ep24_task2.mp3",
       "shadowLines": [
         {
-          "en": "Artificial intelligence is clearly a double-edged sword.",
-          "cn": "人工智能显然是一把双刃剑。",
+          "en": "Artificial intelligence is clearly a mixed blessing.",
+          "cn": "人工智能显然是一件有利有弊的事物。",
           "audio": "assets/audio/ep24_sb01.mp3"
         },
         {
-          "en": "We should not rely heavily on automated answers.",
-          "cn": "我们不应该过度依赖自动生成的答案。",
+          "en": "We should not lean excessively on automated answers.",
+          "cn": "我们不应该过分倚重自动生成的答案。",
           "audio": "assets/audio/ep24_sb03.mp3"
         },
         {
-          "en": "Relying heavily on AI weakens critical thinking and raises serious ethical concerns.",
-          "cn": "过度依赖 AI 会削弱独立思考，还会引发学术诚信担忧。",
+          "en": "Leaning excessively on AI weakens critical thinking and raises serious ethical concerns.",
+          "cn": "过分倚重 AI 会削弱独立思考，还会引发学术诚信担忧。",
           "audio": "assets/audio/ep24_sb09.mp3"
         }
       ]
@@ -2597,24 +2597,24 @@
       },
       {
         "id": "ep25_4",
-        "phrase": "read between the lines",
-        "phonetic": "/riːd bɪˈtwiːn ðə laɪnz/",
-        "cn": "听懂弦外之音",
+        "phrase": "pick up on subtle cues",
+        "phonetic": "/pɪk ʌp ɒn ˈsʌtl kjuːz/",
+        "cn": "敏锐捕捉微妙暗示",
         "tag": "英式必备",
-        "band55": "You need to understand the hidden meaning in British politeness.",
-        "band75": "Living in the UK quickly teaches you to read between the lines during polite feedback.",
-        "highlight": "read between the lines",
+        "band55": "You need to notice small polite hints in British conversation.",
+        "band75": "Living in the UK quickly teaches you to pick up on subtle cues during polite feedback.",
+        "highlight": "pick up on subtle cues",
         "synonyms": [
           {
-            "en": "pick up subtle cues",
-            "cn": "捕捉微妙暗示"
+            "en": "sense unspoken signals",
+            "cn": "察觉未明说的信号"
           },
           {
-            "en": "grasp the implied meaning",
-            "cn": "领会言外之意"
+            "en": "notice understated hints",
+            "cn": "留意含蓄提示"
           }
         ],
-        "tip": "聊英式含蓄表达、跨文化沟通时的绝佳亮点词。",
+        "tip": "聊英式含蓄表达、跨文化沟通和高情商社交时的地道高分搭配。",
         "audioPhrase": "assets/audio/ep25_4_p.mp3",
         "audioSent": "assets/audio/ep25_4_s.mp3",
         "dotX": 70,
@@ -2705,24 +2705,24 @@
       },
       {
         "id": "ep25_8",
-        "phrase": "broaden one's horizons",
-        "phonetic": "/ˈbrɔːdn wʌnz həˈraɪznz/",
-        "cn": "拓宽视野",
+        "phrase": "gain fresh perspectives",
+        "phonetic": "/ɡeɪn freʃ pəˈspektɪvz/",
+        "cn": "获得全新视角",
         "tag": "7.5 万能",
-        "band55": "Travelling and meeting new people helps you learn more about the world.",
-        "band75": "Studying in a multicultural city genuinely broadens your horizons.",
-        "highlight": "broaden one's horizons",
+        "band55": "Meeting people from other countries helps you see the world differently.",
+        "band75": "Studying in a multicultural city helps you gain fresh perspectives on everyday life.",
+        "highlight": "gain fresh perspectives",
         "synonyms": [
           {
-            "en": "expand one's outlook",
-            "cn": "拓展眼界"
+            "en": "adopt new viewpoints",
+            "cn": "采纳新观点"
           },
           {
-            "en": "gain fresh perspectives",
-            "cn": "获得新视角"
+            "en": "see things in a new light",
+            "cn": "以新眼光看事物"
           }
         ],
-        "tip": "留学、旅行、阅读、交友类话题的万能高分收尾句。",
+        "tip": "留学、旅行、阅读、交友类话题的万能高分收尾表达。",
         "audioPhrase": "assets/audio/ep25_8_p.mp3",
         "audioSent": "assets/audio/ep25_8_s.mp3",
         "dotX": 70,
@@ -2793,14 +2793,14 @@
           "enLine": "London can feel quite reserved at first. Has living in an international flat changed your view?",
           "enAudio": "assets/audio/ep25_vn_obj.mp3",
           "text": "顺着对方的话自然接球，拼出一句温暖又有深度的回应：",
-          "objectionHint": "拼出整句：跟不同背景的人交流拓宽了我的视野，也建立了相互尊重。",
-          "objectionAnswer": "Meeting people from diverse backgrounds broadens my horizons and builds mutual respect.",
+          "objectionHint": "拼出整句：跟不同背景的人交流让我获得全新视角，也建立了相互尊重。",
+          "objectionAnswer": "Meeting people from diverse backgrounds helps me gain fresh perspectives and mutual respect.",
           "objectionAudio": "assets/audio/ep25_sb09.mp3",
           "objectionChunks": [
             "Meeting people",
             "from diverse backgrounds",
-            "broadens my horizons",
-            "and builds mutual respect."
+            "helps me gain fresh perspectives",
+            "and mutual respect."
           ],
           "nextOnWin": "ending_true",
           "nextOnFail": "bad_1"
@@ -2838,13 +2838,13 @@
         "wave": 1,
         "type": "listen",
         "cnHint": "听音选原词",
-        "answer": "read between the lines",
+        "answer": "pick up on subtle cues",
         "audio": "assets/audio/ep25_4_p.mp3",
         "choices": [
           "hit it off",
-          "read between the lines",
+          "pick up on subtle cues",
           "common ground",
-          "broaden one's horizons"
+          "gain fresh perspectives"
         ]
       },
       {
@@ -2858,7 +2858,7 @@
           "hit it off",
           "break the ice",
           "mutual respect",
-          "broaden one's horizons"
+          "gain fresh perspectives"
         ]
       },
       {
@@ -2872,7 +2872,7 @@
           "on the same wavelength",
           "common ground",
           "awkward silence",
-          "read between the lines"
+          "pick up on subtle cues"
         ]
       },
       {
@@ -2893,15 +2893,15 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
-        "cnHint": "语境填词：拓宽视野",
-        "answer": "broaden one's horizons",
+        "sentenceBefore": "Studying in a multicultural city helps you ",
+        "sentenceAfter": " on everyday life.",
+        "cnHint": "语境填词：获得全新视角",
+        "answer": "gain fresh perspectives",
         "audio": "assets/audio/ep25_8_s.mp3",
         "choices": [
-          "broaden one's horizons",
+          "gain fresh perspectives",
           "hit it off",
-          "read between the lines",
+          "pick up on subtle cues",
           "common ground"
         ]
       },
@@ -2947,14 +2947,14 @@
       {
         "wave": 3,
         "type": "build",
-        "cnHint": "组句 4/10：英式幽默常常需要你听懂弦外之音。",
-        "answer": "British humour often asks you to read between the lines.",
+        "cnHint": "组句 4/10：英式礼貌常常需要你捕捉微妙的暗示。",
+        "answer": "British politeness often requires you to pick up on subtle cues.",
         "audio": "assets/audio/ep25_sb04.mp3",
         "chunks": [
-          "British humour",
-          "often asks you",
-          "to read between",
-          "the lines."
+          "British politeness",
+          "often requires you",
+          "to pick up on",
+          "subtle cues."
         ]
       },
       {
@@ -2999,27 +2999,27 @@
       {
         "wave": 4,
         "type": "build",
-        "cnHint": "组句 8/10：海外生活能真正拓宽你的视野。",
-        "answer": "Living abroad can truly broaden your horizons.",
+        "cnHint": "组句 8/10：海外生活每周都能帮你获得全新视角。",
+        "answer": "Living abroad helps you gain fresh perspectives every week.",
         "audio": "assets/audio/ep25_sb08.mp3",
         "chunks": [
           "Living abroad",
-          "can truly",
-          "broaden your",
-          "horizons."
+          "helps you",
+          "gain fresh perspectives",
+          "every week."
         ]
       },
       {
         "wave": 4,
         "type": "build",
-        "cnHint": "组句 9/10：跟不同背景的人交流拓宽了我的视野，也建立了相互尊重。",
-        "answer": "Meeting people from diverse backgrounds broadens my horizons and builds mutual respect.",
+        "cnHint": "组句 9/10：跟不同背景的人交流让我获得全新视角，也建立了相互尊重。",
+        "answer": "Meeting people from diverse backgrounds helps me gain fresh perspectives and mutual respect.",
         "audio": "assets/audio/ep25_sb09.mp3",
         "chunks": [
           "Meeting people",
           "from diverse backgrounds",
-          "broadens my horizons",
-          "and builds mutual respect."
+          "helps me gain fresh perspectives",
+          "and mutual respect."
         ]
       },
       {
@@ -3044,14 +3044,14 @@
         "break the ice",
         "hit it off",
         "on the same wavelength",
-        "read between the lines",
+        "pick up on subtle cues",
         "mutual respect",
         "common ground",
         "awkward silence",
-        "broaden one's horizons"
+        "gain fresh perspectives"
       ],
-      "part2Text": "Last month, I attended a cross-department dinner in London and sat next to an architecture student from Italy. At the beginning, there was a brief awkward silence because nobody at the table knew each other. To break the ice, I asked everyone what British habit had surprised them the most. That simple question immediately helped us find common ground, and he and I hit it off right away. We laughed about learning to read between the lines when British people say something is 'quite interesting'. It turned out we were completely on the same wavelength about urban design and travel. Talking with him genuinely broadened my horizons and reminded me how valuable mutual respect is in a global city.",
-      "part2Outline": "① 认识契机（跨学院晚宴邻座的意大利同学）→ ② 破冰过程（用“最惊讶的英国习惯”化解冷场）→ ③ 聊得投机（吐槽英式含蓄表达、发现同频兴趣）→ ④ 收获体会（拓宽视野、体会跨文化相互尊重）。",
+      "part2Text": "Last month, I attended a cross-department dinner in London and sat next to an architecture student from Italy. At the beginning, there was a brief awkward silence because nobody at the table knew each other. To break the ice, I asked everyone what British habit had surprised them the most. That simple question immediately helped us find common ground, and he and I hit it off right away. We laughed about learning to pick up on subtle cues when British people say something is 'quite interesting'. It turned out we were completely on the same wavelength about urban design and travel. Talking with him helped me gain fresh perspectives and reminded me how valuable mutual respect is in a global city.",
+      "part2Outline": "① 认识契机（跨学院晚宴邻座的意大利同学）→ ② 破冰过程（用“最惊讶的英国习惯”化解冷场）→ ③ 聊得投机（吐槽英式含蓄暗示、发现同频兴趣）→ ④ 收获体会（获得全新视角、体会跨文化相互尊重）。",
       "task2Pairs": [
         {
           "spoken": "break the ice",
@@ -3066,8 +3066,8 @@
           "written": "reciprocal cultural appreciation"
         },
         {
-          "spoken": "broaden one's horizons",
-          "written": "cultivate a global outlook"
+          "spoken": "gain fresh perspectives",
+          "written": "cultivate a nuanced global outlook"
         }
       ],
       "task2Sentence": "Meaningful cross-cultural exchange fosters reciprocal appreciation, helping young people identify shared touchpoints and cultivate a broader global outlook.",
@@ -3084,8 +3084,8 @@
           "audio": "assets/audio/ep25_sb03.mp3"
         },
         {
-          "en": "Meeting people from diverse backgrounds broadens my horizons and builds mutual respect.",
-          "cn": "跟不同背景的人交流拓宽了我的视野，也建立了相互尊重。",
+          "en": "Meeting people from diverse backgrounds helps me gain fresh perspectives and mutual respect.",
+          "cn": "跟不同背景的人交流让我获得全新视角，也建立了相互尊重。",
           "audio": "assets/audio/ep25_sb09.mp3"
         }
       ]
@@ -3104,7 +3104,7 @@
     "free": false,
     "location": "UCL 阶梯大礼堂 · 公开展示",
     "openingHook": "阶梯教室坐满上百人，轮到林小满上台做 5 分钟公开展示，翻页器突然失灵，必须临场稳住节奏完成问答。",
-    "nextTeaser": "下集预告：答辩拿了高分，221B 四人决定周末坐火车去苏格兰透口气，结果在车站遇上大延误……",
+    "nextTeaser": "下集预告：答辩拿了高分，合租屋 四人决定周末坐火车去苏格兰透口气，结果在车站遇上大延误……",
     "sceneImg": "assets/ep09_scene.webp",
     "crisisImg": "assets/ep07_scene.webp",
     "storyboards": [
@@ -3721,7 +3721,7 @@
     "title": "周末苏格兰行 · 火车延误危机",
     "free": false,
     "location": "国王十字车站 · 北上爱丁堡",
-    "openingHook": "221B 室友组团趁周末坐火车北上爱丁堡放松，刚进国王十字车站就广播大延误，行程瞬间被打乱。",
+    "openingHook": "合租屋 室友组团趁周末坐火车北上爱丁堡放松，刚进国王十字车站就广播大延误，行程瞬间被打乱。",
     "nextTeaser": "下集预告：短途充电回来立刻迎来期末高压周，如何扛住压力不崩溃？",
     "sceneImg": "assets/ep08_scene.webp",
     "crisisImg": "assets/ep04_scene.webp",
@@ -3729,7 +3729,7 @@
       {
         "title": "分镜 1/2 · 苏格兰延误记",
         "img": "assets/ep08_scene.webp",
-        "caption": "221B 室友组团趁周末坐火车北上爱丁堡放松，刚进国王十字车站就广播大延误，行程瞬间被打乱。",
+        "caption": "合租屋 室友组团趁周末坐火车北上爱丁堡放松，刚进国王十字车站就广播大延误，行程瞬间被打乱。",
         "ids": [
           "ep27_1",
           "ep27_2",
@@ -4668,7 +4668,7 @@
           "speaker": "完美收官",
           "enLine": "Thanks, I really needed to hear that. Let's cook a warm dinner together and sleep before eleven.",
           "enAudio": "assets/audio/ep28_vn_win.mp3",
-          "text": "那天晚上 221B 全员十一点前熄灯，第二天走进考场时你思路清晰得像换了个人。",
+          "text": "那天晚上 合租屋 全员十一点前熄灯，第二天走进考场时你思路清晰得像换了个人。",
           "choices": []
         }
       }
@@ -5123,24 +5123,24 @@
       },
       {
         "id": "ep29_6",
-        "phrase": "hold someone accountable",
-        "phonetic": "/həʊld ˈsʌmwʌn əˈkaʊntəbl/",
-        "cn": "追究责任 / 让某人负责",
+        "phrase": "ensure fair attribution",
+        "phonetic": "/ɪnˈʃʊə feə ˌætrɪˈbjuːʃn/",
+        "cn": "确保署名归属公正",
         "tag": "写作 8 分",
-        "band55": "People must answer for the wrong things they do.",
-        "band75": "Clear governance systems exist to hold individuals accountable for dishonest actions.",
-        "highlight": "hold someone accountable",
+        "band55": "Teams must make sure everyone gets proper credit for their work.",
+        "band75": "Clear version logs ensure fair attribution across collaborative research projects.",
+        "highlight": "ensure fair attribution",
         "synonyms": [
           {
-            "en": "ensure accountability",
-            "cn": "确保问责"
+            "en": "recognise rightful authorship",
+            "cn": "确认正当署名"
           },
           {
-            "en": "make someone answer for",
-            "cn": "令其承担责任"
+            "en": "credit contributors accurately",
+            "cn": "准确署名贡献者"
           }
         ],
-        "tip": "雅思社会治理、法律、企业责任类大作文王牌高分搭配。",
+        "tip": "attribution 是学术界和职场讨论“成果归属、署名权”的顶级精准词。",
         "audioPhrase": "assets/audio/ep29_6_p.mp3",
         "audioSent": "assets/audio/ep29_6_s.mp3",
         "dotX": 22,
@@ -5284,7 +5284,7 @@
           "badge": "🏆 EP 29 剧情通关",
           "time": "16:30 PM · 伦敦实习公司会议室",
           "speaker": "完美收官",
-          "enLine": "The edit logs are crystal clear. Your name is restored as lead analyst, and we will hold him accountable.",
+          "enLine": "The edit logs are crystal clear. Your name is restored as lead analyst to ensure fair attribution.",
           "enAudio": "assets/audio/ep29_vn_win.mp3",
           "text": "总监核对后台记录后立刻恢复了你的第一署名，而顺着对方的邮箱往来，你竟然发现了学院抄袭案的最后一块拼图！",
           "choices": []
@@ -5315,7 +5315,7 @@
         "choices": [
           "voice one's concerns",
           "take credit for",
-          "hold someone accountable",
+          "ensure fair attribution",
           "protect one's interests"
         ]
       },
@@ -5336,13 +5336,13 @@
       {
         "wave": 1,
         "type": "upgrade",
-        "prompt55": "People must answer for the wrong things they do.",
-        "cnHint": "追究责任 / 让某人负责",
-        "answer": "hold someone accountable",
+        "prompt55": "Teams must make sure everyone gets proper credit for their work.",
+        "cnHint": "确保署名归属公正",
+        "answer": "ensure fair attribution",
         "audio": "assets/audio/ep29_6_p.mp3",
         "choices": [
           "document everything",
-          "hold someone accountable",
+          "ensure fair attribution",
           "escalate the issue",
           "take credit for"
         ]
@@ -5374,7 +5374,7 @@
           "protect one's interests",
           "voice one's concerns",
           "take credit for",
-          "hold someone accountable"
+          "ensure fair attribution"
         ]
       },
       {
@@ -5445,14 +5445,14 @@
       {
         "wave": 4,
         "type": "build",
-        "cnHint": "组句 6/10：透明的规则能让每位团队成员各负其责。",
-        "answer": "Transparent rules hold every team member accountable.",
+        "cnHint": "组句 6/10：透明的规则能确保整个团队的署名归属公正。",
+        "answer": "Transparent rules ensure fair attribution across the whole team.",
         "audio": "assets/audio/ep29_sb06.mp3",
         "chunks": [
           "Transparent rules",
-          "hold every",
-          "team member",
-          "accountable."
+          "ensure fair",
+          "attribution",
+          "across the whole team."
         ]
       },
       {
@@ -5518,12 +5518,12 @@
         "document everything",
         "take credit for",
         "reach a fair resolution",
-        "hold someone accountable",
+        "ensure fair attribution",
         "escalate the issue",
         "protect one's interests"
       ],
-      "part2Text": "During my summer internship, I spent three evenings building a market model for a client deck, only to notice my name had been removed right before submission. A senior intern was trying to take credit for my analysis. At first I felt reluctant to create tension, but I realised I needed to stand my ground to protect my interests. Because I always document everything, I exported the timestamped edit history and requested a brief chat with our manager to voice my concerns calmly. I made it clear that I was not trying to escalate the issue unnecessarily, but simply wanted to reach a fair resolution. Once the manager reviewed the logs, my authorship was restored immediately, proving how important it is to hold people accountable.",
-      "part2Outline": "① 不公经过（辛苦做的实习模型在提交前被删署名、遭人抢功）→ ② 坚定立场（不卑不亢决定维护权益）→ ③ 理性举证（导出带时间戳的修改记录，冷静向经理反映）→ ④ 公正结果（恢复署名，体会到职场留痕与问责的重要性）。",
+      "part2Text": "During my summer internship, I spent three evenings building a market model for a client deck, only to notice my name had been removed right before submission. A senior intern was trying to take credit for my analysis. At first I felt reluctant to create tension, but I realised I needed to stand my ground to protect my interests. Because I always document everything, I exported the timestamped edit history and requested a brief chat with our manager to voice my concerns calmly. I made it clear that I was not trying to escalate the issue unnecessarily, but simply wanted to reach a fair resolution. Once the manager reviewed the logs, my authorship was restored immediately to ensure fair attribution.",
+      "part2Outline": "① 不公经过（辛苦做的实习模型在提交前被删署名、遭人抢功）→ ② 坚定立场（不卑不亢决定维护权益）→ ③ 理性举证（导出带时间戳的修改记录，冷静向经理反映）→ ④ 公正结果（恢复署名，确保成果归属公正）。",
       "task2Pairs": [
         {
           "spoken": "voice one's concerns",
@@ -5534,8 +5534,8 @@
           "written": "achieve an equitable settlement"
         },
         {
-          "spoken": "hold someone accountable",
-          "written": "enforce institutional accountability"
+          "spoken": "ensure fair attribution",
+          "written": "uphold intellectual ownership"
         },
         {
           "spoken": "protect one's interests",
@@ -5576,7 +5576,7 @@
     "free": false,
     "location": "伦敦大学学术委员会听证室",
     "openingHook": "贯穿二十集的学院抄袭谜案迎来终极听证会！林小满、Oliver、Chloe 带着完整证据链走进听证室，当众还原真相。",
-    "nextTeaser": "下集预告：抄袭案尘埃落定，221B 全员庆祝进入新篇章——直击伦敦社会观察与雅思高分深度议题！",
+    "nextTeaser": "下集预告：抄袭案尘埃落定，合租屋 全员庆祝进入新篇章——直击伦敦社会观察与雅思高分深度议题！",
     "sceneImg": "assets/ep09_scene.webp",
     "crisisImg": "assets/ep01_crisis.webp",
     "storyboards": [
@@ -5904,7 +5904,7 @@
           "speaker": "完美收官",
           "enLine": "Case closed. Justice is served — and thank you all for defending academic integrity.",
           "enAudio": "assets/audio/ep30_vn_win.mp3",
-          "text": "委员会当场宣布恢复无辜同学的名誉，真凶面临处分。走出听证室，伦敦雨后放晴，221B 四人击掌欢呼！",
+          "text": "委员会当场宣布恢复无辜同学的名誉，真凶面临处分。走出听证室，伦敦雨后放晴，合租屋 四人击掌欢呼！",
           "choices": []
         }
       }

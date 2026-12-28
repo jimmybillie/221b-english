@@ -1,4 +1,4 @@
-// 第一季 EP 02 - EP 10 全量满配扩展包（零“制作中”占位，每集均含完整 STEP 2 221B多分支 + STEP 3 12题混合闯关 + STEP 4 考场实战包）
+// 第一季 EP 02 - EP 10 全量满配扩展包（零“制作中”占位，每集均含完整 STEP 2 合租屋多分支 + STEP 3 12题混合闯关 + STEP 4 考场实战包）
 (() => {
   const EXTRAS = {
     ep02: {
@@ -138,7 +138,7 @@
             time: "22:15 PM · 吃饱喝足",
             speaker: "你和 Oliver 击掌约定",
             enLine: "Deal. First, finish your noodles before they get cold — then we tackle the weekend.",
-            text: "免费试玩前三集主线正式合拢！下集预告：周末本来立誓去健身房，结果在 221B 客厅沙发上刷剧停不下来……",
+            text: "免费试玩前三集主线正式合拢！下集预告：周末本来立誓去健身房，结果在 合租屋 客厅沙发上刷剧停不下来……",
             choices: []
           }
         }
@@ -186,7 +186,7 @@
         nodes: {
           start: {
             img: "assets/ep04_scene.webp", mood: "neutral", badge: "第 1 幕 · 周末沙发",
-            time: "15:10 PM · 221B 客厅沙发", speaker: "Chloe 敲门喊你去健身房",
+            time: "15:10 PM · 合租屋 客厅沙发", speaker: "Chloe 敲门喊你去健身房",
             enLine: "Didn't you swear you'd ditch that sedentary lifestyle and hit the gym today?",
             text: "周五立誓周末去举铁，周六下午三点你还在毯子里通宵刷剧。Chloe 站在门口似笑非笑看着你，怎么体面挽尊？",
             choices: [
@@ -214,7 +214,7 @@
           },
           ending_true: {
             img: "assets/ep04_scene.webp", mood: "good", isEnding: true, badge: "🏆 本集通关 · 劳逸平衡",
-            time: "17:00 PM · 221B 客厅", speaker: "Chloe 给你递来热花茶",
+            time: "17:00 PM · 合租屋 客厅", speaker: "Chloe 给你递来热花茶",
             enLine: "Now you've truly earned the right to put your feet up!",
             text: "跑完步洗个热水澡再窝回沙发，整个人满血复活！", choices: []
           }
@@ -282,7 +282,7 @@
             img: "assets/ep05_scene.webp", mood: "neutral", isObjection: true, badge: "⚖️ 砍价反击 · 明确底线",
             time: "14:35 PM · 另一套维多利亚公寓", speaker: "中介拿出压箱底的好房源",
             enLine: "Alright, I have one room near the Tube — tell me what matters most to you.",
-            text: "中介终于拿出 221B 附近的好房源，用精准英语句型亮明你的居住需求：",
+            text: "中介终于拿出 合租屋 附近的好房源，用精准英语句型亮明你的居住需求：",
             objectionHint: "拼出整句：公寓离地铁站步行几分钟就到。",
             objectionAnswer: "The flat is a short stroll from the station.",
             objectionAudio: "assets/audio/ep05_sb01.mp3",
@@ -370,7 +370,7 @@
             img: "assets/ep06_scene.webp", mood: "good", isEnding: true, badge: "🏆 本集通关 · 收获挚友",
             time: "22:00 PM · 派对散场", speaker: "Chloe 热情挽住你的胳膊",
             enLine: "If you ever need someone to confide in, knock on my door anytime!",
-            text: "跨过了语言障碍，正式收获 221B 最靠谱的毒舌闺蜜！", choices: []
+            text: "跨过了语言障碍，正式收获 合租屋 最靠谱的毒舌闺蜜！", choices: []
           }
         }
       },
@@ -522,7 +522,7 @@
           },
           ending_true: {
             img: "assets/ep08_scene.webp", mood: "good", isEnding: true, badge: "🏆 本集通关 · 平安到家",
-            time: "18:45 PM · 221B 暖灯厨房", speaker: "Chloe 递来热姜茶",
+            time: "18:45 PM · 合租屋 暖灯厨房", speaker: "Chloe 递来热姜茶",
             enLine: "Drink up — tomorrow's exam results day!",
             text: "喝上热姜茶瞬间回血！明天早上 9 点就要公布期末成绩了……", choices: []
           }
@@ -650,7 +650,7 @@
             img: "assets/ep10_scene.webp", mood: "good", badge: "第 1 幕 · 春日出逃",
             time: "11:20 AM · 科茨沃尔德石桥", speaker: "阳光洒满樱花小溪",
             enLine: "Skipping the well-trodden areas led us straight to this hidden gem!",
-            text: "逃离市中心游客潮，你和 221B 伙伴来到鲜花怒放的蜂蜜色石头村。拍完照片发一条高级感英文动态：",
+            text: "逃离市中心游客潮，你和 合租屋 伙伴来到鲜花怒放的蜂蜜色石头村。拍完照片发一条高级感英文动态：",
             choices: [
               { tag: "🟠 诗意分享", tagType: "bold", text: "Skipped the well-trodden areas for this hidden gem — taking a stroll while everything is in full blossom!", next: "obj_node", profDelta: 15, energyDelta: 20 },
               { tag: "🔴 游客直译", tagType: "panic", text: "Today I walk in a village with many flowers, very good.", next: "bad_1", profDelta: 0, energyDelta: 5 }
