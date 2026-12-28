@@ -406,13 +406,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "A single misleading headline can severely ",
+        "sentenceAfter": ".",
         "cnHint": "语境填词：损害声誉",
-        "answer": "damage one's reputation",
+        "answer": "damage an individual's reputation",
         "audio": "assets/audio/ep21_5_s.mp3",
         "choices": [
-          "damage one's reputation",
+          "damage an individual's reputation",
           "jump to conclusions",
           "spread like wildfire",
           "clear the air"
@@ -1642,8 +1642,8 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "In high-scoring IELTS speaking and writing, knowing how to ",
+        "sentenceAfter": " makes your argument far clearer.",
         "cnHint": "语境填词：减少（开支/摄入）",
         "answer": "cut down on",
         "audio": "assets/audio/ep23_5_s.mp3",
@@ -2260,8 +2260,8 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "In high-scoring IELTS speaking and writing, knowing how to ",
+        "sentenceAfter": " makes your argument far clearer.",
         "cnHint": "语境填词：引发伦理担忧",
         "answer": "raise ethical concerns",
         "audio": "assets/audio/ep24_5_s.mp3",
@@ -3496,8 +3496,8 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "In high-scoring IELTS speaking and writing, knowing how to ",
+        "sentenceAfter": " makes your argument far clearer.",
         "cnHint": "语境填词：正面回应问题",
         "answer": "address a question",
         "audio": "assets/audio/ep26_5_s.mp3",
@@ -3511,13 +3511,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "Ending with a concise takeaway always ",
+        "sentenceAfter": " on examiners.",
         "cnHint": "语境填词：留下深刻印象",
-        "answer": "leave a lasting impression",
+        "answer": "leaves a lasting impression",
         "audio": "assets/audio/ep26_8_s.mp3",
         "choices": [
-          "leave a lasting impression",
+          "leaves a lasting impression",
           "get one's point across",
           "back up with evidence",
           "lose one's train of thought"
@@ -4129,13 +4129,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "Stepping away from screens for two days really helps you ",
+        "sentenceAfter": ".",
         "cnHint": "语境填词：给自己充电 / 恢复精力",
-        "answer": "recharge one's batteries",
+        "answer": "recharge your batteries",
         "audio": "assets/audio/ep27_8_s.mp3",
         "choices": [
-          "recharge one's batteries",
+          "recharge your batteries",
           "off the beaten track",
           "stranded at the station",
           "travel light"
@@ -4732,13 +4732,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "",
+        "sentenceAfter": " during exam month stabilises both mood and memory.",
         "cnHint": "语境填词：保持规律作息",
-        "answer": "maintain a steady routine",
+        "answer": "Maintaining a steady routine",
         "audio": "assets/audio/ep28_5_s.mp3",
         "choices": [
-          "maintain a steady routine",
+          "Maintaining a steady routine",
           "take a toll on",
           "burn out",
           "keep things in perspective"
@@ -5365,13 +5365,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "Reading contracts carefully is the simplest way to ",
+        "sentenceAfter": " abroad.",
         "cnHint": "语境填词：维护自身权益",
-        "answer": "protect one's interests",
+        "answer": "protect your interests",
         "audio": "assets/audio/ep29_8_s.mp3",
         "choices": [
-          "protect one's interests",
+          "protect your interests",
           "voice one's concerns",
           "take credit for",
           "ensure fair attribution"
@@ -5968,13 +5968,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "Presenting the original research notes finally ",
+        "sentenceAfter": ".",
         "cnHint": "语境填词：洗清冤屈 / 恢复清白",
-        "answer": "clear one's name",
+        "answer": "cleared the innocent student's name",
         "audio": "assets/audio/ep30_5_s.mp3",
         "choices": [
-          "clear one's name",
+          "cleared the innocent student's name",
           "piece together the evidence",
           "beyond a shadow of a doubt",
           "turn the tide"
@@ -5983,8 +5983,8 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "In high-scoring IELTS speaking and writing, knowing how to ",
+        "sentenceAfter": " makes your argument far clearer.",
         "cnHint": "语境填词：正义得到伸张",
         "answer": "justice is served",
         "audio": "assets/audio/ep30_8_s.mp3",

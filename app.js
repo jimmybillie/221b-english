@@ -298,7 +298,7 @@
     document.getElementById("heroTitle").textContent = ep.title;
     document.getElementById("heroDesc").textContent = ep.openingHook;
 
-    // 221B Flatmate Cast & Bond Row
+    // London Flatmate Cast & Bond Row
     const castRow = document.getElementById("homeCastRow");
     if (castRow && window.CAST_DATA) {
       castRow.innerHTML = window.CAST_DATA.map(c => {
@@ -838,7 +838,8 @@
             </div>
           `;
 
-          document.getElementById("vnPlayLineBtn").addEventListener("click", e => playVoice(node.audio, node.enLine, e.currentTarget));
+          const objAudio = node.audio || node.enAudio;
+          document.getElementById("vnPlayLineBtn").addEventListener("click", e => playVoice(objAudio, node.enLine, e.currentTarget));
           document.getElementById("vnLangToggle").addEventListener("click", () => {
             state.vnEnOnly = !state.vnEnOnly;
             paintObjection();
@@ -898,7 +899,7 @@
           </div>
           <div class="vn-top-tools">
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${node.audio ? `<button class="audio-btn" id="vnPlayLineBtn" style="padding:4px 10px;font-size:11px;">🔊 听角色原声</button>` : `<span style="font-size:11px;color:var(--ink-muted);font-weight:700;">🎙️ 221B 剧场</span>`}
+              ${(node.audio || node.enAudio) ? `<button class="audio-btn" id="vnPlayLineBtn" style="padding:4px 10px;font-size:11px;">🔊 听角色原声</button>` : `<span style="font-size:11px;color:var(--ink-muted);font-weight:700;">🎙️ 轻漫剧场</span>`}
               ${node.extraAudio ? `<button class="audio-btn" id="vnPlayExtraBtn" style="padding:4px 10px;font-size:11px;">${node.extraSpeaker}</button>` : ""}
             </div>
             <button class="vn-lang-btn ${state.vnEnOnly ? "en-only" : ""}" id="vnLangToggle">${state.vnEnOnly ? "🌐 纯英沉浸" : "🌐 双语模式"}</button>
@@ -922,7 +923,8 @@
       `;
 
       const pLineBtn = document.getElementById("vnPlayLineBtn");
-      if (pLineBtn && node.audio) pLineBtn.addEventListener("click", () => playVoice(node.audio, node.enLine, pLineBtn));
+      const nodeAudio = node.audio || node.enAudio;
+      if (pLineBtn && nodeAudio) pLineBtn.addEventListener("click", () => playVoice(nodeAudio, node.enLine, pLineBtn));
       const pExtraBtn = document.getElementById("vnPlayExtraBtn");
       if (pExtraBtn && node.extraAudio) pExtraBtn.addEventListener("click", () => playVoice(node.extraAudio, "", pExtraBtn));
       document.getElementById("vnLangToggle").addEventListener("click", () => {
@@ -950,7 +952,8 @@
             state.vnObjPicked = [];
             if (nextNode?.mood === "bad") playSfx("bad");
             else { playSfx("good"); addXp(25); }
-            if (nextNode?.audio) playVoice(nextNode.audio, nextNode.enLine);
+            const nextAudio = nextNode?.audio || nextNode?.enAudio;
+            if (nextAudio) playVoice(nextAudio, nextNode.enLine);
             renderCrisis();
           });
         });
@@ -1099,12 +1102,17 @@
       promptHtml = `<div class="boss-prompt-box"><div class="mini">🔁 同义转换 · 把下方基础句换成更地道的 7.5 表达</div><div class="p55">"${q.prompt55}"</div><div class="cn">中文意思：${q.cnHint}</div><span class="syn-arrow-hint">↓ 选出下方最贴切的 7.5 同义替换</span></div>`;
     }
 
+    const shuffledChoices = [...q.choices];
+    for (let i = shuffledChoices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledChoices[i], shuffledChoices[j]] = [shuffledChoices[j], shuffledChoices[i]];
+    }
     container.innerHTML = `
       <div class="boss-panel">
         ${waveBarHtml}
         <div class="boss-meta"><span>第 ${state.bossIdx + 1} / ${state.bossQueue.length} 题</span><span class="qtype-pill ${typeClass}">${typeLabel}</span><span class="combo-badge">🔥 ×${state.bossCombo}</span></div>
         ${promptHtml}
-        <div class="boss-choices">${q.choices.map(c => `<button class="boss-opt" data-val="${c}">${c}</button>`).join("")}</div>
+        <div class="boss-choices">${shuffledChoices.map(c => `<button class="boss-opt" data-val="${c}">${c}</button>`).join("")}</div>
       </div>
     `;
     if (q.type === "listen") {

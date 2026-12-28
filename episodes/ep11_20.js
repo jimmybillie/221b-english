@@ -417,13 +417,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "Out of three hundred applicants, only twelve ",
+        "sentenceAfter": " for the final stage.",
         "cnHint": "语境填词：进入初筛/面试名单",
-        "answer": "be shortlisted",
+        "answer": "were shortlisted",
         "audio": "assets/audio/ep11_8_s.mp3",
         "choices": [
-          "be shortlisted",
+          "were shortlisted",
           "tailor a resume",
           "transferable skills",
           "competitive edge"
@@ -1031,13 +1031,13 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "Active listening ",
+        "sentenceAfter": " in resolving workplace disagreements.",
         "cnHint": "语境填词：发挥关键作用",
-        "answer": "play a pivotal role",
+        "answer": "plays a pivotal role",
         "audio": "assets/audio/ep12_8_s.mp3",
         "choices": [
-          "play a pivotal role",
+          "plays a pivotal role",
           "build on a point",
           "reach a consensus",
           "take the initiative"
@@ -2873,8 +2873,8 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "In high-scoring IELTS speaking and writing, knowing how to ",
+        "sentenceAfter": " makes your argument far clearer.",
         "cnHint": "语境填词：严格监管",
         "answer": "regulate strictly",
         "audio": "assets/audio/ep15_8_s.mp3",
@@ -5314,8 +5314,8 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "In high-scoring IELTS speaking and writing, knowing how to ",
+        "sentenceAfter": " makes your argument far clearer.",
         "cnHint": "语境填词：洗清某人冤屈 / 恢复名誉",
         "answer": "clear someone's name",
         "audio": "assets/audio/ep19_5_s.mp3",
@@ -5928,8 +5928,8 @@
       {
         "wave": 2,
         "type": "cloze",
-        "sentenceBefore": "In real contexts, ",
-        "sentenceAfter": " expresses this idea naturally.",
+        "sentenceBefore": "In high-scoring IELTS speaking and writing, knowing how to ",
+        "sentenceAfter": " makes your argument far clearer.",
         "cnHint": "语境填词：得到回报 / 努力没白费",
         "answer": "pay off",
         "audio": "assets/audio/ep20_5_s.mp3",
