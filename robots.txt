@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://comic.silverportsupply.com/sitemap.xml

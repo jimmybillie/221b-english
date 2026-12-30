@@ -6,8 +6,8 @@ window.COMMERCE = (() => {
     SUPABASE_ANON_KEY: "sb_publishable_o6lE5mr_LPZPIZkNvFfXeQ_XbxDcfrY",
     WECHAT_ID: "blocksxxxx7",
     BUY_URL: "",
-    PRICE_NOW: "¥29.9",
-    PRICE_ORIG: "¥99"
+    PRICE_NOW: "¥39.9",
+    PRICE_ORIG: "¥129"
   };
 
   function buildHeaders(extra = {}) {
@@ -82,6 +82,7 @@ window.COMMERCE = (() => {
         });
         const data = await res.json();
         if (res.ok && data === true) {
+          try { localStorage.setItem("theater_redeemed_code_v1", code); } catch (_) {}
           track("redeem_ok", code);
           return { ok: true, msg: "云端核销成功！全季通行证已永久激活" };
         }
@@ -93,6 +94,7 @@ window.COMMERCE = (() => {
 
     // Mode 2: Zero-cost offline signed-code verification
     if (verifyLocalCode(code)) {
+      try { localStorage.setItem("theater_redeemed_code_v1", code); } catch (_) {}
       track("redeem_ok", code);
       return { ok: true, msg: "激活成功！已解锁全季全部剧集与考场实战" };
     }

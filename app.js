@@ -492,8 +492,12 @@
     document.getElementById("pMastered").textContent = String(state.mastered.size);
     document.getElementById("pBadEnds").textContent = `${state.unlockedBadEnds.size}/3`;
     if (state.unlockedAll) {
+      let savedCode = "";
+      try { savedCode = localStorage.getItem("theater_redeemed_code_v1") || ""; } catch (_) {}
       document.getElementById("passStatusTitle").textContent = "✓ 全季通行证已激活";
-      document.getElementById("passStatusSub").textContent = "EP 01 – EP 10 及后续更新均已解锁";
+      document.getElementById("passStatusSub").textContent = savedCode
+        ? `全三季 90 集已永久解锁 · 凭证 ${savedCode}（换机可凭此码找客服找回）`
+        : "全三季 90 集及考场实战包均已永久解锁";
       document.getElementById("profileUnlockBtn").textContent = "已解锁";
     }
   }
@@ -1198,7 +1202,7 @@
       ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(56, 868, 638, 86);
       ctx.fillStyle = "#ffd399"; ctx.font = "700 22px -apple-system, PingFang SC, sans-serif"; ctx.fillText("轻漫英语 · comic.silverportsupply.com · 微信 blocksxxxx7", 72, 912);
       const dataUrl = canvas.toDataURL("image/png");
-      sheetContent.innerHTML = `<h3 class="sheet-phrase" style="font-size:16.5px;margin-bottom:10px;">📸 通关战绩海报已生成</h3><img class="poster-preview-img" src="${dataUrl}" alt="战绩海报" /><a class="cta-btn amber full" href="${dataUrl}" download="轻漫英语_${ep.num}.png" style="display:block;text-align:center;text-decoration:none;">保存高清海报发朋友圈 / 小红书</a>`;
+      sheetContent.innerHTML = `<h3 class="sheet-phrase" style="font-size:16.5px;margin-bottom:10px;">📸 通关战绩海报已生成</h3><img class="poster-preview-img" src="${dataUrl}" alt="战绩海报" /><div style="font-size:12px;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.5;">🔥 <strong>打卡免单活动</strong>：保存海报发朋友圈连续打卡 3 天，截图发微信 <strong>blocksxxxx7</strong> 免费兑换全季 90 集通行证！</div><a class="cta-btn amber full" href="${dataUrl}" download="轻漫英语_${ep.num}.png" style="display:block;text-align:center;text-decoration:none;">保存高清海报发朋友圈打卡</a>`;
       openSheet();
     };
     img.src = ep.sceneImg;
@@ -1206,28 +1210,31 @@
 
   function openPaywallSheet(epNum) {
     window.COMMERCE?.track("paywall_open", epNum);
-    const cfg = window.COMMERCE?.CONFIG || { WECHAT_ID: "blocksxxxx7", PRICE_NOW: "¥29.9", PRICE_ORIG: "¥99" };
+    const cfg = window.COMMERCE?.CONFIG || { WECHAT_ID: "blocksxxxx7", PRICE_NOW: "¥39.9", PRICE_ORIG: "¥129" };
     sheetContent.innerHTML = `
       <div style="text-align:center;">
-        <span class="sheet-tag">解锁 ${epNum} 及全季内容</span>
+        <span class="sheet-tag">解锁 ${epNum} 及全三季 90 集</span>
         <h3 class="sheet-phrase" style="font-size:18.5px;">轻漫英语 · 全季通行证</h3>
         <div class="benefit-list">
-          <div class="benefit-row"><span class="b-chk">✓</span><span>解锁全季全部剧集与后续连载更新（免费仅含前 3 集）</span></div>
+          <div class="benefit-row"><span class="b-chk">✓</span><span>解锁全三季 90 集完整剧场与 720+ 雅思 7.5 核心词块</span></div>
           <div class="benefit-row"><span class="b-chk">✓</span><span>全套 4 角色英国原生英音配音 + 多分支反击剧情</span></div>
           <div class="benefit-row"><span class="b-chk">✓</span><span>每集 60 秒雅思口语 Part 2 范答 + 大作文 Task 2 书面升级</span></div>
           <div class="benefit-row"><span class="b-chk">✓</span><span>附赠离线打印词表 + 备考答疑群 + 终身错题生词本</span></div>
         </div>
         <div class="price-card">
           <div><span class="price-now">${cfg.PRICE_NOW}</span><span class="price-old">${cfg.PRICE_ORIG}</span></div>
-          <div style="font-size:11.5px;color:var(--amber-deep);font-weight:600;margin-top:4px;">早鸟一次性买断 · 无隐形续费 · 售后无忧</div>
+          <div style="font-size:11.5px;color:var(--amber-deep);font-weight:600;margin-top:4px;">早鸟一次性买断 · 无隐形续费 · 建议在常用浏览器激活</div>
         </div>
         ${cfg.BUY_URL ? `<a class="cta-btn amber full" href="${cfg.BUY_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;">⚡ ${cfg.PRICE_NOW} 立即开通（24小时自动发码）</a>` : ""}
         <div class="redeem-row">
           <input type="text" id="redeemInput" placeholder="请输入您的专属激活码" />
           <button class="cta-btn amber" id="redeemBtn">立即激活</button>
         </div>
+        <div style="font-size:11px;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:7px 10px;margin:8px 0;text-align:left;line-height:1.45;">
+          🎁 <strong>免费兑换通道</strong>：发朋友圈打卡 3 天，截图找微信 <strong>${cfg.WECHAT_ID}</strong> 即可免费换全季通行证！
+        </div>
         <div class="wx-box">
-          <span>加老师微信 <strong>${cfg.WECHAT_ID}</strong> 购码 + 领打印词表</span>
+          <span>购码 / 打卡兑奖 / 换机找回：微信 <strong>${cfg.WECHAT_ID}</strong></span>
           <button class="cta-btn" id="copyWxBtn" style="padding:6px 10px;font-size:11.5px;">一键复制</button>
         </div>
       </div>
@@ -1446,8 +1453,9 @@
           activeRecorder.stop();
           return;
         }
-        if (!navigator.mediaDevices?.getUserMedia) {
-          showToast("当前浏览器不支持录音，请用手机或 Chrome 体验");
+        const isWeChat = /MicroMessenger/i.test(navigator.userAgent || "");
+        if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+          showToast(isWeChat ? "微信内置浏览器暂不支持录音，请点右上角「在浏览器中打开」即可跟读" : "当前浏览器不支持录音，请用手机默认浏览器或 Chrome 体验");
           return;
         }
         try {
@@ -1470,7 +1478,7 @@
           rec.start();
           showToast("正在录音，读完再点一次停止");
         } catch (_) {
-          showToast("未授权麦克风权限，可先用 0.8x/1.0x 跟读练习");
+          showToast(isWeChat ? "微信内未开放麦克风权限，请点右上角「在浏览器中打开」即可录音跟读" : "未授权麦克风权限，可先用 0.8x/1.0x 跟读练习");
         }
       });
     });
