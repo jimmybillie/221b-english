@@ -129,12 +129,24 @@
     if (!imgs) continue;
     const [img1, img2, imgCrisis] = imgs;
     ep.sceneImg = img1;
-    if (Array.isArray(ep.scenes)) {
-      if (ep.scenes[0]) ep.scenes[0].img = img1;
-      if (ep.scenes[1]) ep.scenes[1].img = img2;
+    ep.crisisImg = imgCrisis;
+    ep.filter = "";
+    if (Array.isArray(ep.storyboards)) {
+      if (ep.storyboards[0]) ep.storyboards[0].img = img1;
+      if (ep.storyboards[1]) ep.storyboards[1].img = img2;
     }
-    if (ep.crisis) {
-      ep.crisis.img = imgCrisis;
+    if (ep.storyGraph && ep.storyGraph.nodes) {
+      for (const [nodeId, node] of Object.entries(ep.storyGraph.nodes)) {
+        if (!node || !node.img) continue;
+        if (node.badEndId || nodeId.includes("bad")) continue;
+        if (nodeId.includes("ending")) {
+          node.img = img2;
+        } else if (nodeId === "start") {
+          node.img = img1;
+        } else {
+          node.img = imgCrisis;
+        }
+      }
     }
   }
 })();

@@ -284,7 +284,8 @@
     const pct = Math.min(100, Math.round((state.mastered.size / 8) * 100));
     document.getElementById("dailyRing").textContent = `${pct}%`;
     document.getElementById("quickBookSub").textContent = `${state.reviewBook.size} 个待复习`;
-    document.getElementById("quickBadEndSub").textContent = `已收集 ${state.unlockedBadEnds.size}/3`;
+    const totalBadEnds = SEASON.reduce((acc, ep) => acc + Object.values(ep.storyGraph?.nodes || {}).filter(n => n && n.badEndId).length, 0) || 91;
+    document.getElementById("quickBadEndSub").textContent = `已收集 ${state.unlockedBadEnds.size}/${totalBadEnds}`;
     const seeAllBtn = document.getElementById("seeAllEpsBtn");
     if (seeAllBtn) seeAllBtn.textContent = `全部 ${SEASON.length} 集 →`;
   }
@@ -490,7 +491,8 @@
     document.getElementById("profileRankSub").textContent = `连续打卡 ${state.streak} 天 · 累计 ${state.xp} XP`;
     document.getElementById("pCleared").textContent = String(state.clearedEps.size);
     document.getElementById("pMastered").textContent = String(state.mastered.size);
-    document.getElementById("pBadEnds").textContent = `${state.unlockedBadEnds.size}/3`;
+    const totalBadEnds = SEASON.reduce((acc, ep) => acc + Object.values(ep.storyGraph?.nodes || {}).filter(n => n && n.badEndId).length, 0) || 91;
+    document.getElementById("pBadEnds").textContent = `${state.unlockedBadEnds.size}/${totalBadEnds}`;
     if (state.unlockedAll) {
       let savedCode = "";
       try { savedCode = localStorage.getItem("theater_redeemed_code_v1") || ""; } catch (_) {}
@@ -1529,7 +1531,19 @@
     showToast(state.soundOn ? "音效已开启" : "已静音");
   });
 
-  // Boot on Native App Home Dashboard!
+  // Boot on Native App Home Dashboard (or deep-link via ?ep=1 / ?ep=ep03)
   window.COMMERCE?.track("home_view");
-  switchMainTab("home");
+  const epParam = new URLSearchParams(window.location.search).get("ep");
+  if (epParam) {
+    const cleaned = epParam.trim().toLowerCase();
+    const numIdx = /^\d+$/.test(cleaned) ? Number(cleaned) - 1 : SEASON.findIndex(e => e.id.toLowerCase() === cleaned);
+    if (numIdx >= 0 && numIdx < SEASON.length) {
+      switchMainTab("home");
+      openEpisode(numIdx, false);
+    } else {
+      switchMainTab("home");
+    }
+  } else {
+    switchMainTab("home");
+  }
 })();
