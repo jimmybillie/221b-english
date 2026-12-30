@@ -305,6 +305,39 @@
     document.getElementById("heroTitle").textContent = ep.title;
     document.getElementById("heroDesc").textContent = ep.openingHook;
 
+    // 1-Minute Anti-Forgetting Daily Warmup Card
+    const warmupSlot = document.getElementById("homeWarmupSlot");
+    if (warmupSlot) {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      let doneToday = false;
+      try { doneToday = localStorage.getItem("theater_warmup_date") === todayKey; } catch (_) {}
+      const learnedCount = state.mastered.size + state.reviewBook.size;
+      if (learnedCount >= 3 || state.clearedEps.size >= 1) {
+        if (doneToday) {
+          warmupSlot.innerHTML = `<div style="margin:-4px 0 12px;padding:9px 12px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:12px;color:#065f46;display:flex;align-items:center;justify-content:space-between;"><span>✓ <strong>今日 1 分钟温故已完成</strong> · 记忆曲线稳固中</span><span style="font-weight:700;">+20 XP</span></div>`;
+        } else {
+          warmupSlot.innerHTML = `<div style="margin:-4px 0 12px;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;display:flex;align-items:center;justify-content:space-between;gap:8px;"><div style="font-size:11.5px;color:#9a3412;line-height:1.45;"><strong>🧠 今日 1 分钟温故</strong><br/>捞出 3 个之前学过的词快速回炉防遗忘（+20 XP）</div><button class="cta-btn amber" id="homeWarmupBtn" style="padding:7px 11px;font-size:11.5px;white-space:nowrap;flex-shrink:0;">30秒速测</button></div>`;
+          document.getElementById("homeWarmupBtn").addEventListener("click", () => {
+            playSfx("tap");
+            const allWithTopic = SEASON.flatMap((e, i) => {
+              const m = getEpMeta(e, i);
+              return e.hotspots.map(h => ({ ...h, topic: m.topic, epNum: e.num }));
+            });
+            const rev = allWithTopic.filter(x => state.reviewBook.has(x.id));
+            const mas = allWithTopic.filter(x => state.mastered.has(x.id) && !state.reviewBook.has(x.id));
+            const pool = [...rev, ...mas].slice(0, 3);
+            openVocabQuickQuiz(pool.length >= 1 ? pool : allWithTopic.slice(0, 3), allWithTopic, () => {
+              try { localStorage.setItem("theater_warmup_date", todayKey); } catch (_) {}
+              addXp(20);
+              renderHome();
+            });
+          });
+        }
+      } else {
+        warmupSlot.innerHTML = "";
+      }
+    }
+
     // London Flatmate Cast & Bond Row
     const castRow = document.getElementById("homeCastRow");
     if (castRow && window.CAST_DATA) {
@@ -516,7 +549,7 @@
     });
   }
 
-  function openVocabQuickQuiz(pool, fullPool) {
+  function openVocabQuickQuiz(pool, fullPool, onFinish = null) {
     const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(5, pool.length));
     if (shuffled.length === 0) {
       showToast("当前分类暂无可抽测的词条");
@@ -526,15 +559,16 @@
     let score = 0;
     function renderQ() {
       if (qIdx >= shuffled.length) {
+        if (typeof onFinish === "function") onFinish(score, shuffled.length);
         sheetContent.innerHTML = `
           <div style="text-align:center;">
             <span class="sheet-tag">抽测完成</span>
             <h3 class="sheet-phrase" style="font-size:19px;">本次命中 ${score} / ${shuffled.length} 题</h3>
             <p style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 14px;">答对的生词已自动移入「已掌握」词库并累计 XP！</p>
-            <button class="cta-btn amber full" id="vqDoneBtn">返回词库</button>
+            <button class="cta-btn amber full" id="vqDoneBtn">完成</button>
           </div>
         `;
-        document.getElementById("vqDoneBtn").addEventListener("click", () => { closeSheet(); renderVocabTab(); });
+        document.getElementById("vqDoneBtn").addEventListener("click", () => { closeSheet(); if (state.mainTab === "vocab") renderVocabTab(); else renderHome(); });
         return;
       }
       const item = shuffled[qIdx];
@@ -632,6 +666,55 @@
         ? `全三季 90 集已永久解锁 · 凭证 ${savedCode}（换机可凭此码找客服找回）`
         : "全三季 90 集及考场实战包均已永久解锁";
       document.getElementById("profileUnlockBtn").textContent = "已解锁";
+    }
+
+    // IELTS 10 Core Topics Mastery Progress Board
+    const topicsEl = document.getElementById("profileTopicsCard");
+    if (topicsEl) {
+      const DOMAINS = [
+        { name: "职场求职", keys: ["职场", "求职", "办公", "实习", "商业", "创业", "自由"] },
+        { name: "教育学术", keys: ["学术", "教育", "学习", "论文", "校园", "阅读", "科研"] },
+        { name: "科技与AI", keys: ["科技", "AI", "数字", "物流", "算法", "太空", "生物", "创新"] },
+        { name: "环保自然", keys: ["环保", "绿色", "能源", "可持续", "植物", "气候", "骑行"] },
+        { name: "城市社区", keys: ["城市", "租房", "住房", "社区", "交通", "出行", "出行", "老龄"] },
+        { name: "文化艺术", keys: ["文化", "艺术", "历史", "建筑", "旅游", "语言", "书店", "博物馆"] },
+        { name: "媒体传播", keys: ["媒体", "新闻", "广告", "社交", "网红", "沟通", "辩论", "演讲"] },
+        { name: "健康生活", keys: ["健康", "医疗", "运动", "心理", "睡眠", "饮食", "生活", "日常"] },
+        { name: "消费经济", keys: ["消费", "理财", "经济", "金融", "贸易", "时尚", "市集", "购物"] },
+        { name: "社会政策", keys: ["社会", "法律", "政策", "公平", "公益", "隐私", "责任", "全球"] }
+      ];
+      const buckets = DOMAINS.map(d => ({ name: d.name, total: 0, done: 0 }));
+      SEASON.forEach((ep, idx) => {
+        const txt = `${ep.topic || ""} ${ep.title || ""} ${ep.mood || ""}`;
+        let bIdx = DOMAINS.findIndex(d => d.keys.some(k => txt.includes(k)));
+        if (bIdx < 0) bIdx = idx % DOMAINS.length;
+        (ep.hotspots || []).forEach(h => {
+          buckets[bIdx].total += 1;
+          if (state.mastered.has(h.id)) buckets[bIdx].done += 1;
+        });
+      });
+      topicsEl.innerHTML = `
+        <div style="margin:12px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:13.5px;">📊 雅思十大话题武器库</strong>
+            <span style="font-size:11px;color:var(--ink-muted);">已点亮 ${state.mastered.size}/720 词</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;">
+            ${buckets.map(b => {
+              const pct = b.total ? Math.round((b.done / b.total) * 100) : 0;
+              return `<div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">
+                  <span style="font-weight:600;color:var(--ink);">${b.name}</span>
+                  <span style="color:var(--ink-muted);">${b.done}/${b.total}</span>
+                </div>
+                <div style="height:6px;background:rgba(15,23,42,0.08);border-radius:99px;overflow:hidden;">
+                  <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#f59e0b,#ea580c);border-radius:99px;"></div>
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
     }
   }
 
@@ -1318,24 +1401,74 @@
     const canvas = document.createElement("canvas");
     canvas.width = 750; canvas.height = 1000;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#1b1410"; ctx.fillRect(0, 0, 750, 1000);
+    ctx.fillStyle = "#161210"; ctx.fillRect(0, 0, 750, 1000);
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
-      const h = 620, scale = Math.max(750 / img.width, h / img.height);
+      const h = 490, scale = Math.max(750 / img.width, h / img.height);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, 750, h); ctx.clip();
       ctx.drawImage(img, (750 - img.width * scale) / 2, 0, img.width * scale, img.height * scale);
-      const grad = ctx.createLinearGradient(0, 420, 0, 660);
-      grad.addColorStop(0, "rgba(27,20,16,0)"); grad.addColorStop(1, "rgba(27,20,16,1)");
-      ctx.fillStyle = grad; ctx.fillRect(0, 420, 750, 240);
-      ctx.fillStyle = "#e78630"; ctx.beginPath(); ctx.arc(110, 710, 54, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#1c1613"; ctx.font = "900 62px -apple-system, PingFang SC, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(rank, 110, 713);
-      ctx.textAlign = "left"; ctx.fillStyle = "#f8c48a"; ctx.font = "700 24px -apple-system, PingFang SC, sans-serif"; ctx.fillText(`《轻漫英语》· ${ep.num} 通关战绩`, 190, 682);
-      ctx.fillStyle = "#ffffff"; ctx.font = "800 38px -apple-system, PingFang SC, sans-serif"; ctx.fillText(title, 190, 734);
-      ctx.fillStyle = "rgba(255,255,255,0.78)"; ctx.font = "500 24px -apple-system, PingFang SC, sans-serif"; ctx.fillText(`${ep.title} · 累计 ${state.xp} XP · 连续打卡 ${state.streak} 天`, 56, 820);
-      ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(56, 868, 638, 86);
-      ctx.fillStyle = "#ffd399"; ctx.font = "700 22px -apple-system, PingFang SC, sans-serif"; ctx.fillText("轻漫英语 · comic.silverportsupply.com · 微信 blocksxxxx7", 72, 912);
+      ctx.restore();
+      const grad = ctx.createLinearGradient(0, 310, 0, 505);
+      grad.addColorStop(0, "rgba(22,18,16,0)"); grad.addColorStop(1, "rgba(22,18,16,1)");
+      ctx.fillStyle = grad; ctx.fillRect(0, 310, 750, 195);
+
+      // Top editorial pills (clean study card, zero hard-ad vibe)
+      ctx.fillStyle = "rgba(22,18,16,0.72)";
+      ctx.fillRect(42, 38, 300, 44);
+      ctx.fillStyle = "#fde68a"; ctx.font = "700 20px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(`DAY ${state.streak} · 伦敦学习日签`, 62, 60);
+
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(584, 38, 124, 44);
+      ctx.fillStyle = "#1c1613"; ctx.font = "800 22px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${rank} 级通关`, 646, 60);
+
+      // Hero Band 7.5 Quote Card
+      const heroWord = (ep.hotspots && ep.hotspots[0]) || { phrase: ep.title, cn: "伦敦高频搭配", band75: ep.openingHook };
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fillRect(42, 516, 666, 268);
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(42, 516, 6, 268);
+
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#fbbf24"; ctx.font = "700 20px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText(`今日拿下 7.5+ 地道金句 · ${ep.num}`, 72, 558);
+
+      // Word-wrap English Band 7.5 sentence cleanly
+      ctx.fillStyle = "#ffffff"; ctx.font = "700 27px Georgia, -apple-system, serif";
+      const words = `“${heroWord.band75}”`.split(" ");
+      let line = "", y = 608, lineCount = 0;
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > 604 && line) {
+          ctx.fillText(line, 72, y);
+          line = w; y += 38; lineCount++;
+          if (lineCount >= 3) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lineCount < 3) ctx.fillText(line, 72, y);
+
+      ctx.fillStyle = "#fcd34d"; ctx.font = "600 22px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText(`✦ ${heroWord.phrase}  ·  ${heroWord.cn}`, 72, 756);
+
+      // Stats strip
+      ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.font = "600 23px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText(`${ep.title}  ·  ${title}`, 46, 842);
+      ctx.fillStyle = "rgba(255,255,255,0.62)"; ctx.font = "500 21px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText(`累计掌握 ${state.mastered.size} 个 7.5+ 表达  |  已通关 ${state.clearedEps.size}/${SEASON.length} 集  |  ${state.xp} XP`, 46, 882);
+
+      // Minimalist brand signature (NO intrusive WeChat ID on the poster!)
+      ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(46, 916, 658, 1);
+      ctx.fillStyle = "#d6d3d1"; ctx.font = "600 20px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText("轻漫英语  ·  comic.silverportsupply.com", 46, 956);
+
       const dataUrl = canvas.toDataURL("image/png");
-      sheetContent.innerHTML = `<h3 class="sheet-phrase" style="font-size:16.5px;margin-bottom:10px;">📸 通关战绩海报已生成</h3><img class="poster-preview-img" src="${dataUrl}" alt="战绩海报" /><div style="font-size:12px;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.5;">🔥 <strong>打卡免单活动</strong>：保存海报发朋友圈连续打卡 3 天，截图发微信 <strong>blocksxxxx7</strong> 免费兑换全季 90 集通行证！</div><a class="cta-btn amber full" href="${dataUrl}" download="轻漫英语_${ep.num}.png" style="display:block;text-align:center;text-decoration:none;">保存高清海报发朋友圈打卡</a>`;
+      sheetContent.innerHTML = `<h3 class="sheet-phrase" style="font-size:16.5px;margin-bottom:10px;">📸 今日伦敦学习日签已生成</h3><img class="poster-preview-img" src="${dataUrl}" alt="学习日签" /><div style="font-size:12px;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.5;">🔥 <strong>打卡免单福利</strong>：海报已去广告印记，放心发朋友圈！连续打卡 3 天截图发微信 <strong>blocksxxxx7</strong> 即可免费换全季 90 集通行证。</div><a class="cta-btn amber full" href="${dataUrl}" download="轻漫英语_日签_${ep.num}.png" style="display:block;text-align:center;text-decoration:none;">保存高清学习日签发朋友圈</a>`;
       openSheet();
     };
     img.src = ep.sceneImg;
@@ -1348,7 +1481,7 @@
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin:8px 0;text-align:left;font-size:11px;line-height:1.5;">
         <div style="font-weight:700;color:#0f172a;margin-bottom:3px;">👀 ${epObj.num} 干货预览 · ${epObj.title}</div>
         <div style="color:#334155;">核心词块：${epObj.hotspots.slice(0, 4).map(h => `<strong>${h.phrase}</strong>(${h.cn})`).join(" / ")}</div>
-        ${epObj.examPack?.part2?.prompt ? `<div style="color:#64748b;margin-top:2px;">口语考题：${epObj.examPack.part2.prompt}</div>` : ""}
+        ${epObj.examPack?.part2Topic ? `<div style="color:#64748b;margin-top:2px;">口语考题：${epObj.examPack.part2Topic}</div>` : ""}
       </div>
     ` : "";
     sheetContent.innerHTML = `
@@ -1495,6 +1628,22 @@
         ${showOutline ? `<div class="cn-outline-box"><strong>中文思路拆解：</strong>${pack.part2Outline}</div>` : ""}
       </div>
 
+      <!-- Card 1.5: 60s Live Exam Cue Card Simulator -->
+      <div class="exam-card" style="background:linear-gradient(180deg,#fffbeb 0%,#ffffff 100%);border-color:#fde68a;">
+        <div class="exam-card-head">
+          <span class="exam-badge" style="background:#d97706;color:#fff;">⏱️ 60 秒考场提词器实战</span>
+          <span id="cueTimerDisplay" style="font-size:15px;font-weight:800;color:#b45309;">60s</span>
+        </div>
+        <p style="margin:0 0 8px;font-size:12px;color:#78350f;line-height:1.5;">合上范文自己开口讲 1 分钟！每说出下面一个 7.5+ 核心搭配就点击点亮，练出考场肌肉记忆：</p>
+        <div id="cueAmmoBox" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          ${(ep.hotspots || []).slice(0, 6).map((h, i) => `<button type="button" class="filter-chip" data-cue-chip="${i}" style="font-size:11px;padding:5px 9px;">☆ ${h.phrase}</button>`).join("")}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="cta-btn amber" id="cueStartBtn" style="flex:1;padding:9px 12px;font-size:12.5px;">🎙️ 开始 60 秒模拟作答</button>
+          <button class="cta-btn" id="cuePlayMyBtn" style="display:none;padding:9px 12px;font-size:12px;">▶ 听我的 60s</button>
+        </div>
+      </div>
+
       <!-- Card 2: Task 2 Speaking -> Academic Writing Upgrade -->
       <div class="exam-card">
         <div class="exam-card-head">
@@ -1557,6 +1706,76 @@
       playSfx("tap");
       showOutline = !showOutline;
       renderExam();
+    });
+
+    // Wire 60s Cue Card Simulator
+    let cueSeconds = 60;
+    let cueInterval = null;
+    let cueRec = null;
+    let cueAudioUrl = null;
+    const cueChecked = new Set();
+    const cueTimerEl = document.getElementById("cueTimerDisplay");
+    const cueStartBtn = document.getElementById("cueStartBtn");
+    const cuePlayMyBtn = document.getElementById("cuePlayMyBtn");
+
+    container.querySelectorAll("[data-cue-chip]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = btn.dataset.cueChip;
+        if (cueChecked.has(idx)) {
+          cueChecked.delete(idx);
+          btn.classList.remove("active");
+          btn.textContent = btn.textContent.replace("✓ ", "☆ ");
+        } else {
+          cueChecked.add(idx);
+          btn.classList.add("active");
+          btn.textContent = btn.textContent.replace("☆ ", "✓ ");
+          playSfx("good");
+        }
+      });
+    });
+
+    function finishCueSim() {
+      if (cueInterval) { clearInterval(cueInterval); cueInterval = null; }
+      if (cueRec && cueRec.state === "recording") { try { cueRec.stop(); } catch (_) {} }
+      cueStartBtn.textContent = "🎙️ 再来一次 60 秒实战";
+      addXp(30);
+      playSfx("good");
+      showToast(`🎉 考场模拟完成！点亮 ${cueChecked.size}/6 个核心词块 +30 XP`);
+    }
+
+    cueStartBtn.addEventListener("click", async () => {
+      if (cueInterval) {
+        finishCueSim();
+        return;
+      }
+      cueSeconds = 60;
+      cueTimerEl.textContent = "60s";
+      cueStartBtn.textContent = "⏹ 提前结束并结算";
+      playSfx("tap");
+      if (navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") {
+        try {
+          const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const rec = new MediaRecorder(st);
+          const ch = [];
+          cueRec = rec;
+          rec.ondataavailable = ev => { if (ev.data.size > 0) ch.push(ev.data); };
+          rec.onstop = () => {
+            st.getTracks().forEach(t => t.stop());
+            cueAudioUrl = URL.createObjectURL(new Blob(ch, { type: "audio/webm" }));
+            cuePlayMyBtn.style.display = "inline-block";
+          };
+          rec.start();
+        } catch (_) {}
+      }
+      cueInterval = setInterval(() => {
+        cueSeconds -= 1;
+        cueTimerEl.textContent = `${cueSeconds}s`;
+        if (cueSeconds <= 0) finishCueSim();
+      }, 1000);
+    });
+
+    cuePlayMyBtn.addEventListener("click", () => {
+      if (cueAudioUrl) playVoice(cueAudioUrl, "", cuePlayMyBtn, null, null, 1.0);
     });
 
     // Wire Task 2 audio
