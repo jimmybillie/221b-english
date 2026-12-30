@@ -233,6 +233,12 @@
         return;
       }
       const item = items[state.loopIndex];
+      const sbs = currentEp().storyboards || [];
+      const targetSb = sbs.findIndex(s => s.ids && s.ids.includes(item.id));
+      if (targetSb >= 0 && targetSb !== state.sbIdx) {
+        state.sbIdx = targetSb;
+        renderScene();
+      }
       playVoice(item.audioPhrase, item.phrase, null, item.id, () => {
         if (!state.isLoopPlaying) return;
         setTimeout(() => {
@@ -410,6 +416,9 @@
         const badgeClass = isLocked ? "lock" : isCurrent ? "playing" : "open";
         const badgeText = isLocked ? "🔒 通行证" : isCleared ? "✓ 已通关" : isCurrent ? "▶ 当前" : "▶ 免费玩";
         const thumbHtml = `<img class="ep-thumb" src="${ep.sceneImg}" alt="${ep.num}" loading="lazy" decoding="async" style="object-position:${meta.pos};filter:${meta.filter};" />`;
+        const previewPhrases = isLocked
+          ? `<span style="display:block;font-size:10.5px;color:#b45309;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">预览：${ep.hotspots.slice(0, 3).map(h => h.phrase).join(" · ")}</span>`
+          : "";
         return `
           <div class="ep-row ${isLocked ? "locked" : ""} ${isCurrent ? "current" : ""}" style="--ep-accent:${meta.accent}" data-idx="${idx}">
             ${thumbHtml}
@@ -417,6 +426,7 @@
               <span class="ep-tag-chip">${ep.num} · ${meta.mood}</span>
               <strong>${ep.title}</strong>
               <span>${ep.hotspots.length} 核心词 + ${ep.bossQuestions.length} 题 + 考场范答</span>
+              ${previewPhrases}
             </div>
             <span class="ep-status ${badgeClass}">${badgeText}</span>
           </div>
@@ -470,7 +480,26 @@
             )
             .join("");
 
-    body.innerHTML = chipsHtml + rowsHtml;
+    const toolsBarHtml = `
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <button class="cta-btn amber" id="vocabQuickQuizBtn" style="flex:1;padding:9px 10px;font-size:12px;">🔥 抽测生词（5题）</button>
+        <button class="cta-btn" id="vocabExportBtn" style="flex:1;padding:9px 10px;font-size:12px;">🖨️ ${state.unlockedAll ? "导出全季词表" : "导出试玩词表"}</button>
+      </div>
+    `;
+
+    body.innerHTML = toolsBarHtml + chipsHtml + rowsHtml;
+
+    document.getElementById("vocabQuickQuizBtn").addEventListener("click", () => {
+      playSfx("tap");
+      const pool = state.reviewBook.size > 0
+        ? allWithTopic.filter(i => state.reviewBook.has(i.id))
+        : (filtered.length >= 4 ? filtered : allWithTopic);
+      openVocabQuickQuiz(pool, allWithTopic);
+    });
+    document.getElementById("vocabExportBtn").addEventListener("click", () => {
+      playSfx("tap");
+      exportPrintableVocab();
+    });
 
     body.querySelectorAll("[data-vt]").forEach(b => {
       b.addEventListener("click", () => {
@@ -485,6 +514,108 @@
         if (it) playVoice(it.audioPhrase, it.phrase, b);
       });
     });
+  }
+
+  function openVocabQuickQuiz(pool, fullPool) {
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(5, pool.length));
+    if (shuffled.length === 0) {
+      showToast("当前分类暂无可抽测的词条");
+      return;
+    }
+    let qIdx = 0;
+    let score = 0;
+    function renderQ() {
+      if (qIdx >= shuffled.length) {
+        sheetContent.innerHTML = `
+          <div style="text-align:center;">
+            <span class="sheet-tag">抽测完成</span>
+            <h3 class="sheet-phrase" style="font-size:19px;">本次命中 ${score} / ${shuffled.length} 题</h3>
+            <p style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 14px;">答对的生词已自动移入「已掌握」词库并累计 XP！</p>
+            <button class="cta-btn amber full" id="vqDoneBtn">返回词库</button>
+          </div>
+        `;
+        document.getElementById("vqDoneBtn").addEventListener("click", () => { closeSheet(); renderVocabTab(); });
+        return;
+      }
+      const item = shuffled[qIdx];
+      const distractors = fullPool.filter(x => x.id !== item.id && x.cn !== item.cn).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [item, ...distractors].sort(() => Math.random() - 0.5);
+      sheetContent.innerHTML = `
+        <div>
+          <span class="sheet-tag">生词快测 · 第 ${qIdx + 1}/${shuffled.length} 题</span>
+          <h3 class="sheet-phrase" style="font-size:18px;margin-bottom:4px;">${item.phrase}</h3>
+          <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;">${item.phonetic || ""} · ${item.epNum}</div>
+          <button class="audio-btn" id="vqPlayBtn" style="margin-bottom:12px;">🔊 听原生英音</button>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${opts.map((o, i) => `<button class="cta-btn" data-vqopt="${i}" style="text-align:left;padding:10px 12px;font-size:12.5px;background:var(--surface);color:var(--ink);border:1px solid var(--border);">${o.cn}</button>`).join("")}
+          </div>
+        </div>
+      `;
+      const pBtn = document.getElementById("vqPlayBtn");
+      playVoice(item.audioPhrase, item.phrase, pBtn);
+      pBtn.addEventListener("click", () => playVoice(item.audioPhrase, item.phrase, pBtn));
+      sheetContent.querySelectorAll("[data-vqopt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = opts[Number(btn.dataset.vqopt)];
+          if (picked.id === item.id) {
+            score += 1;
+            state.mastered.add(item.id);
+            state.reviewBook.delete(item.id);
+            addXp(10);
+            playSfx("good");
+            showToast(`答对了！${item.phrase} +10 XP`);
+          } else {
+            state.reviewBook.add(item.id);
+            persist();
+            playSfx("bad");
+            showToast(`正确答案：${item.cn}`);
+          }
+          qIdx += 1;
+          setTimeout(renderQ, 420);
+        });
+      });
+    }
+    openSheet();
+    renderQ();
+  }
+
+  function exportPrintableVocab() {
+    const targetEps = state.unlockedAll ? SEASON : SEASON.filter(e => e.free);
+    const totalWords = targetEps.reduce((s, e) => s + (e.hotspots?.length || 0), 0);
+    const w = window.open("", "_blank");
+    if (!w) {
+      showToast("浏览器拦截了新窗口，请允许弹窗后重试");
+      return;
+    }
+    const rows = targetEps.map(ep => `
+      <div class="ep-block">
+        <h3>${ep.num} · ${ep.title}</h3>
+        <table>
+          <thead><tr><th style="width:24%">核心表达</th><th style="width:18%">中文释义</th><th style="width:58%">7.5+ 考场例句</th></tr></thead>
+          <tbody>
+            ${(ep.hotspots || []).map(h => `<tr><td><strong>${h.phrase}</strong><div class="ph">${h.phonetic || ""}</div></td><td>${h.cn}</td><td>${h.band75}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `).join("");
+    w.document.write(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>轻漫英语 · 可打印核心词表（${totalWords}词）</title>
+    <style>
+      body{font-family:-apple-system,PingFang SC,sans-serif;max-width:900px;margin:20px auto;padding:0 16px;color:#1f2937;line-height:1.5;}
+      .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f59e0b;padding-bottom:12px;margin-bottom:18px;}
+      .btn{background:#f59e0b;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px;}
+      .ep-block{margin-bottom:20px;page-break-inside:avoid;}
+      h3{margin:0 0 8px;color:#92400e;font-size:15px;}
+      table{width:100%;border-collapse:collapse;font-size:12.5px;}
+      th,td{border:1px solid #e5e7eb;padding:7px 8px;text-align:left;vertical-align:top;}
+      th{background:#fffbeb;}
+      .ph{font-size:11px;color:#6b7280;}
+      @media print{.no-print{display:none!important;}}
+    </style></head><body>
+    <div class="top"><div><h2 style="margin:0;">《轻漫英语》核心表达打印词表</h2><div style="font-size:12.5px;color:#6b7280;margin-top:4px;">共 ${targetEps.length} 集 · ${totalWords} 个 7.5+ 核心词块 · comic.silverportsupply.com</div></div>
+    <button class="btn no-print" onclick="window.print()">🖨️ 打印 / 存为 PDF</button></div>
+    ${!state.unlockedAll ? `<p class="no-print" style="background:#fff7ed;border:1px solid #fed7aa;padding:10px 12px;border-radius:8px;font-size:12.5px;color:#9a3412;">当前为免费试玩版（EP 01–03）。激活全季通行证后，可在此一键导出全部 90 集 720 核心词完整版！</p>` : ""}
+    ${rows}</body></html>`);
+    w.document.close();
   }
 
   function renderProfileTab() {
@@ -525,7 +656,7 @@
     const target = SEASON[idx];
     if (!target) return;
     if (!target.free && !state.unlockedAll) {
-      openPaywallSheet(target.num);
+      openPaywallSheet(target.num, target);
       return;
     }
     stopLoopPlay();
@@ -1210,13 +1341,21 @@
     img.src = ep.sceneImg;
   }
 
-  function openPaywallSheet(epNum) {
+  function openPaywallSheet(epNum, epObj = null) {
     window.COMMERCE?.track("paywall_open", epNum);
     const cfg = window.COMMERCE?.CONFIG || { WECHAT_ID: "blocksxxxx7", PRICE_NOW: "¥39.9", PRICE_ORIG: "¥129" };
+    const previewHtml = epObj && Array.isArray(epObj.hotspots) ? `
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin:8px 0;text-align:left;font-size:11px;line-height:1.5;">
+        <div style="font-weight:700;color:#0f172a;margin-bottom:3px;">👀 ${epObj.num} 干货预览 · ${epObj.title}</div>
+        <div style="color:#334155;">核心词块：${epObj.hotspots.slice(0, 4).map(h => `<strong>${h.phrase}</strong>(${h.cn})`).join(" / ")}</div>
+        ${epObj.examPack?.part2?.prompt ? `<div style="color:#64748b;margin-top:2px;">口语考题：${epObj.examPack.part2.prompt}</div>` : ""}
+      </div>
+    ` : "";
     sheetContent.innerHTML = `
       <div style="text-align:center;">
         <span class="sheet-tag">解锁 ${epNum} 及全三季 90 集</span>
         <h3 class="sheet-phrase" style="font-size:18.5px;">轻漫英语 · 全季通行证</h3>
+        ${previewHtml}
         <div class="benefit-list">
           <div class="benefit-row"><span class="b-chk">✓</span><span>解锁全三季 90 集完整剧场与 720+ 雅思 7.5 核心词块</span></div>
           <div class="benefit-row"><span class="b-chk">✓</span><span>全套 4 角色英国原生英音配音 + 多分支反击剧情</span></div>
